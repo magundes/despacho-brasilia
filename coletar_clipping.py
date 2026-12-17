@@ -54,6 +54,10 @@ def limpar_html(texto):
     return re.sub(r"\s+", " ", limpo).strip()[:280]
 
 TEMPLATE_PATH = r"C:\Users\mathe\Scripts\briefing_brasilia_template.html"
+
+# === NEWSLETTER (assinatura anual Pix R$ 12) ===
+PIX_CODE = "00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A"
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdlNc0UYvXq7WoKY3d4lU29XGWYWMCbQtP0-pRgxE243u4gEw/viewform"
 LIMITE_POR_EIXO = 11
 LIMITE_POR_EDITORIA = 14
 
@@ -235,6 +239,13 @@ def gerar_html(dados, data_str, data_br):
                f'<div class="rodape-inner">Despacho Matinal • Edição de {data_br} • 07h30 • Brasília</div>', t, count=1)
     t = re.sub(r"(<!-- CONTEUDO_START -->)(.*?)(<!-- CONTEUDO_END -->)",
                lambda m: m.group(1) + "\n" + corpo + "\n" + m.group(3), t, count=1, flags=re.DOTALL)
+
+    if FORM_URL:
+        sep = "&" if "?" in FORM_URL else "?"
+        embed = FORM_URL + sep + "embedded=true"
+    else:
+        embed = ""
+    t = t.replace("__FORM_URL__", FORM_URL).replace("__FORM_EMBED_URL__", embed)
 
     os.makedirs(PASTA_SAIDA, exist_ok=True)
     caminho_html = os.path.join(PASTA_SAIDA, f"Briefing_Brasilia_{data_str}.html")

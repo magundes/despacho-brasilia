@@ -246,6 +246,42 @@
     display: none;
   }
 
+  /* ── Assinatura anual (Pix R$ 12) ───────────────────── */
+  .news-cta {
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 60;
+    width: min(100%, 760px); border: 1px solid var(--accent); border-bottom: none;
+    border-radius: 12px 12px 0 0; background: var(--accent); color: #fff;
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 700; line-height: 1.3;
+    padding: 10px 16px; cursor: pointer; box-shadow: 0 -6px 24px rgba(0,0,0,.14);
+  }
+  .news-cta:hover { filter: brightness(1.06); }
+  body { padding-bottom: 58px; }
+  .news-overlay {
+    position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center;
+    padding: 14px; background: rgba(10, 12, 16, .72);
+  }
+  .news-overlay.open { display: flex; }
+  .news-dialog {
+    position: relative; width: min(100%, 520px); max-height: calc(100vh - 28px); overflow-y: auto;
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-top: 4px solid var(--accent); border-radius: 8px; padding: 24px 22px 20px;
+    font-family: var(--sans); box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .news-close { position: absolute; top: 6px; right: 10px; background: none; border: none; color: var(--muted); font-size: 1.7rem; line-height: 1; cursor: pointer; padding: 4px 6px; }
+  .news-close:hover { color: var(--text); }
+  .news-dialog h3 { font-family: var(--serif); font-size: 1.3rem; margin: 0 0 6px; }
+  .news-dialog p { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
+  .news-qr { display: block; margin: 10px auto 14px; width: 100%; max-width: 240px; background: #fff; border-radius: 12px; padding: 10px; border: 1px solid var(--border); }
+  .news-pix-label { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .news-pixcode { width: 100%; font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .68rem; line-height: 1.45; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; resize: none; word-break: break-all; }
+  .news-btns { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+  .news-btn { font-family: inherit; font-size: .84rem; font-weight: 700; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .news-btn:hover { filter: brightness(1.06); }
+  .news-btn.secundary { background: transparent; color: var(--accent); }
+  .news-btn.secundary:hover { background: var(--accent-soft); filter: none; }
+  .news-frame { display: block; width: 100%; height: 520px; border: 0; border-radius: 4px; background: #fff; }
+  .news-link { display: block; margin-top: 10px; text-align: center; font-size: .78rem; color: var(--accent); text-decoration: underline; }
+
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
     .col-side { position: static; }
@@ -289,8 +325,8 @@
 <!-- CONTEUDO_START -->
     <section class="hero" data-eixo="hero">
       <div class="hero-kicker">Manchete principal</div>
-      <h2 class="hero-title"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-prioridade-habitacional-para-familias-de-jovens-com-cancer" target="_blank" rel="noopener">Vai à sanção prioridade habitacional para famílias de jovens com câncer</a></h2>
-      <p class="hero-summary">O Senado Federal enviou à sanção presidencial o projeto que concede prioridade no programa Minha Casa, Minha Vida a famílias com crianças ou adolescentes diagnosticados com câncer. O PL 5621/2023 busca enfrentar os danos que a habitação inadequada pode causar aos jovens em tratam</p>
+      <h2 class="hero-title"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/roberta-acioly-pede-continuidade-de-projetos-em-despedida-do-senado" target="_blank" rel="noopener">Roberta Acioly pede continuidade de projetos em despedida do Senado</a></h2>
+      <p class="hero-summary">A senadora Roberta Acioly (Republicanos-RR), em pronunciamento no Plenário nesta quarta-feira (16), fez um balanço de seus nove meses de mandato e ressaltou a apresentação de propostas voltadas à saúde pública, à proteção das mulheres e aos direitos das pessoas com autismo. A par</p>
       <div class="hero-meta">Agência Senado</div>
     </section>
 
@@ -303,48 +339,52 @@
           </div>
           <div class="lista">
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>19:04</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE92UnhmT2d0YkRlbWo5NXZfeC00dHA3bGtwb21sREgwc0xKUF9xel84NzlJdTJiOER0b0k5dXViX3dNNlA2LWF0bGtyNXZFLWdMRUlURDg5YnRPZWUzNmo40gFkQVVfeXFMUDdvSDZwTm9yQ1hUMzVSenYzS1NabXE4UWU3ZUs4N1RUVmoxUUNoemY5Y3lkMUZ2MlkzbFU1b1IzdVRXTEZzUjk1elliZUNUcHlLeGhBdk5CSk1pQTdBOVpOZXBkWA?oc=5" target="_blank" rel="noopener">De onde surgiu teoria de que Lula foi substituído por um clone - BBC</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:26</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNZlVzSjJLdjdNMklndzZqMzJNUlhyLU1id3FhcjlOX21EdXgxLUlaZVZoWVRTSWRmRFBJRU1McVpiVE1ESnQxSnRRVkxSRTBNY0g3Z24xcXB1cEgzd2k2cGRzYk5tS3RoNE5WQ0lGRUNfUk9ETTVLQmFiZlo2RWhrVU9zZWlrdnFSNExOdld1bXI2ZkJnZ3h4TXR4NFF3MWRxN0I0SDNNNnctT2hXWFRkcW9kOFQ5NXpXLXMzU2pnN3dFaDNYREhKRWUxRE7SAdsBQVVfeXFMT1ZLT0ZSdkVPaWhpX3lZQkR2ajh1aG40Rm5UV1lXbU5RTWxHR3JsSzEwUzNXamFJcFBJMlFpcHNQV1cxWDd3VktEb2tHSjlvUi1vQUFDS0pFcVc0MkxWYnpIMkZoWFlzVmlOcmFCc0JjTkwtMmJqY0tpSzVVajdvVlVPM2ZVWUdXcUVOVk1KdEtwb2Vub3JuaXQ2OWdQTGZrT1A1d0Rvbl9haEhuYTkzOFNXMENaX3NwWTE0T1IzRW9NNnAtcDhKam5fMmV3T0ZhZU54eVZlTXBPcjlZ?oc=5" target="_blank" rel="noopener">Lula 4: veja os ministros já anunciados e os nomes cotados para o novo governo - G1</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>18:09</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTjJialpkQ0lpUVJMRWMzMXBPeWthSXBMOEd0c09adl9uaWtmM3FBR1JVREJWaW9wX0ctV0VKeFpERnExVHc0YXZGck1kbXJUQnFXeWNFbVFlSGVQbm5nQ1A4X0FGcEtkNTdycXNrNDVpWkl6aVU5Rkg5ZXJOajFvamItLVlWMXVnYVBB0gGTAUFVX3lxTE9yS3h4aHJlY0psVlFzZklVOW56S2Q4OWY2Z0daSXNXY2dwZm4zXzlKNVg0RG52aTBuWVdEYmFGWmxlcVJWdUczNFF5cU1xRjFVamRpZWZpNzVoc21rX2g0MlpmZWo0YkNXZmNFS2YxOTBmMGlfdktTa0lPbVMwT0FPWHNSUFRETkJ2Q3BtdmNtaldxOA?oc=5" target="_blank" rel="noopener">Governo Lula desmente cortes no Farmácia Popular e no Pé-de-Meia - Partido dos Trabalhadores</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:18</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxNM1ViOXlVNkRCMkVJWTNJdVp2c3RLTEp6YktzZ0d6VzZ4NHRMLU12VHNyUTJBSnRLcWFVRW1hYkxmc3J0SGQxTVpQek4yOEhkSkhzZHdlSmdBaGktbHFHV2djRVpTOWRtNFJjMkU1djNhRGtWSHRuQmYyYnR3WVkxZjlRRW9fQkxSMENEYk80eEtEeHBxV1NPcVp2bEdRbmluenpEMFA1UTc3WDBOYUFhWmxIQUVHQjVHcWl1OEpQOW5BT01oS0w0QjJYVWZIQXlCRkItQXJzeVJ5MUU5SEJWNGJLTXZmdGw5a0FPYW91TQ?oc=5" target="_blank" rel="noopener">Lula sanciona lei que institucionaliza a Força Nacional do SUS como política de Estado — Planalto - Governo Federal</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>17:31</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxOM1VmeVRtSjBQNjByLWE2WHlNNU9JQmY1UlF2ZWpNWHkxYkZqY0MzRktEZ2ltMzdNaF94TERBd3Z0T3M5eE1TZ1lNVkhoZFo1UlEtbXRGM0Njb1BpU3FsVGl1Y1NxSUhxaW5pbkw0V1diMUU2QTc5NzNxN1N0eVZ4bWdOcTVqd0Nfd0tpckwwWVdjNm80YVhPWkNwaHk3bm4xYkM1ZlRlRlRMdm5SSUVoZkQ3OVBCbGZzZDlUMzdFQlpGajhwa1lDZ2wwRTN6TmFTVHc?oc=5" target="_blank" rel="noopener">Presidente Lula participa da 13ª ExpoCatadores 2026, em São Paulo — Planalto - Governo Federal</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:46</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQcG5qc3d1T1RzWUstY0VCaVloSDhQTGx2dU5EUlIwTU9pSkhlbXVnMmpmcmZGc1FFTFhrekg3NXRISm10c3NRTXpVME1SMDgycm1wRl8ySlJ1bzk2dkJOcHhMaUlHM1ZEQ2xGYjM4S201N0lxMEFmYWVTUmlIY054RjFpR0NoeWVFVUVVYmN0TDFGcURZQ2RTbjFjZGFubjA?oc=5" target="_blank" rel="noopener">Lula confirma Márcio Elias Rosa como ministro da Defesa - Poder360</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>22:44</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPREp2VmlZd3NuUGlWeDdBNEZ6c3I3NVVVTENlVTlfZVp0NmstSEhOOXVVWDNJMnpZMXRmdWoyVWo1NWVmMUdQZ1RxbmxCenAtdjlkUmJDOWtZNzZ6RXRnNlp4Z1RxUkw4cHNxV183d1p1aGhsOWZFXzVqcmJXNFlDUzRMNmVESWwtczVnZjZtSEJsRzM3S3RZbA?oc=5" target="_blank" rel="noopener">&quot;Quero IA popular falando nós quer, nós vai&quot;, diz Lula - Poder360</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>09:20</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcmE1RkVwaHhHdmZESXg2b0xUR1F5YlM1TXhEU3pYaUJ0MXNUWWhqdW51bGlTWTh4VTItOVB6a2RUTlE2SnNQTDljNTZ1aGtZVF8wVVFoZEYtWG02dTZIZXJ4RWREOS1oTk5GU1hHQmdCamhxcmktZVlYOWtSTUNmR2xTSTY2eDctVnEzNFVITjJpRWlwTW14Y3RjcFA0dUVORndhNUxYdGVUUVpFc0RyQ0lRVC1iLXBu?oc=5" target="_blank" rel="noopener">Governo Lula ofereceu exílio no Brasil a líderes de Cuba a quem EUA deram ultimato, diz jornal - Gazeta do Povo</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>05:44</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxOWWJuUVNvU3ZDbFdiU2VJdUdrS3o0dU0tQUdKTnFBMTNsQjJFdDZMcC1zZFlGVzl6V05KME5JMDNZS2tPeXJ3MG1adExXMC1yLWpTbUpTV0czTXR2M2FsQWtmSkdhbFFJbnRuVGozUWlvS0NGYm9GTHJvSTdmSllkU3M2TFJVeUx3SmQ0ZE1oS2pPTkE3T2NodXhBRTU3T3ExTWxjT0FTQlp2VXprMHA3aHEwV0o1V1p4VFpwWXJpOGgySm5yYVFLUDhqd0I0YWgtazJRQ3E0TE1FdEHSAeoBQVVfeXFMT2ZrQkt3aFcyU0VyUW8tUmp5YlBPdVJRLXNLZWFkd1pFczhHbEJEOTlwU1FtdFpDd1AxY1V0T1lCOGxrdlBOWlRoem01N1ZFN2JhZjBpN1VuX1VMbTRrbk1sdlk5TjUwM1RQajZkWGw0bWw2N05reVhDZHJiR2E3NHdDQlNrb01hWVFGSDhqcE1HbnJZdThUbHg3QXpZRkJQa2c5bTdycGFwSi1malFxR2RVNmJDYlpISkdWRDk4ZUtvZ0MydmgxelFyY1hJdVA1d2QweDZYYTN4NEdQZDdkdWdCTFM3blRET05B?oc=5" target="_blank" rel="noopener">Lula e Marcos Pereira se reúnem para tratar do Ministério de Portos e Aeroportos - O GLOBO</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:39</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2owSUk1T2NpVUJ3cmpnVEJZaWQxRnBoR1I4b1JFSmNSY1QyMy1NbmJFeG5FZ2R4QllTc0IzNWd4TEZTaS0zOWRhNGtvdl9XYy1lYUhNV21ubmR4cjNUTVFQdFBkSHR3WFhyNmsxSzdwcVNqN0E0R2YtbHNpTm9LU2J3WGpDLXItdVdhaFlndnpNODg1MGxkUXZBR1ZqbTVOY09DNFFWX1l5QWRrLUlHN0JfZVBnMmNqNGxQaA?oc=5" target="_blank" rel="noopener">Lula confirma Márcio Elias Rosa para o Ministério da Defesa a partir de 2027 - Brasil de Fato</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>19:21</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOQ1dVSDYzdkM4SnluYVo2QWdBbWc3aHVoQ2w2ZkpSUHIxVG5mT2RMNUgtOTZ1QlZkdEdnakdYekNkUHlZLWd1MVBleTdBdVhoclJxV3k0LWxfX01ZRWhtYlNEQnBob3doMjdiaHJoTkFwRlFKWFd0QmpUeEVrV1VEd0dKOVNKVUFjRVlQMVR1OWg4ZENIemM4SVc2elZIQVlSUk9nYkNhSXhNQXB4TG9tdnFZMl85UDlCbXg3QmRqY2pJQldSY1RWTEZn?oc=5" target="_blank" rel="noopener">Lula foi coerente e corajoso ao não assinar a declaração do G20, avalia professor nos EUA - CartaCapital</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>11:16</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ1lianpETnlCdGtHVkwyVVc5b01iRHcta09OZENhQ2Uxa2V3SVNQU2ptYzZKSHVaNmJMYy03VG05SkhCV1NKLWFFNHZadUN5aE52ekZPdnJaTGFabTNBb1Y0dHd5S1pNT252VG1zY3BJdy1KNnJoc3RUaXJPcDhiVTZ0cUhEOHp2bFBZVFlRYk53aEI2U0thZVFUOGNDY0Nnd0RuWnBOY2NMTEJHZlE?oc=5" target="_blank" rel="noopener">Relações Institucionais da CNA apresenta balanço de 2026 e agenda para 2027 - Portal CNA Brasil</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>08:53</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE9zOVhiNVJrSnZhZXZNWkxFcjYzMk9wWWZ3azhFTWNORThScE16VWxnMnBTS08zQ25RRlpaVjZMZVhnSk9zc3J3SHRuM01kOXMwVk4yVUNB?oc=5" target="_blank" rel="noopener">O presidente Luiz Inácio Lula da Silva (PT) brincou nesta terça-feira (15) ao justificar sua ausência no jantar oferecido pelo presidente dos Estados Unidos, Donald Trump, em Mar-a-lago, seu resort em Palm Beach, a mais de 100 quilômetros de Miami. Duran - Instagram</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:00</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOVTVITFplRVBqYnZDUXMyVnhUNnY0Q3VyTWZSU0cwZzhkemdybG9GU1hNSkVaendma0x2Zmx6OTBmVVE4VkthZ1AtZnR5UTN2NFNrdFI5Q0l2T0tELTNzRTRCUHF2UVJlY2tyNW80RFZGdGc5YWN1eFQtRkFBSkFjdURUV00zTnMxd2pMdTU3Y0x1QnJPYk91ZGc3VFRSbnZKQTlEOWVNZWlQR1kwcXc?oc=5" target="_blank" rel="noopener">Lula confirma Márcio Elias Rosa para o comando do Ministério da Defesa - CNN Brasil</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>16:05</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMingJBVV95cUxOMVFBaThrUDFMRk45LTNpNnNJNmF0RHNpUGV2c2ZKVDNGU0lwYS1UaWlRejEzSFRnT3NCTktwR0dJRFJnRDFNNGszYWZoUGtXdW0xSURUYWxtaHBvNnBFWm9xZW1TTmdFcE9aRE1rV0ZVMWFCSmpBR0xkY3VkNUs0YkhDckY5Y0d6NjRLNTc3MWs3T3BsWlFFYWotTFMxbzlHcXZMQTRSSUltemhlemVwZDBnNGJvZGRZMXdjWjVkNTU5OWx3bFdpUGxRc01oODdUaFAwSmxFUGFGRFM2SXRVMmVmMGh1MWlhN0ZtcmRNVlJ2ejlJbDZsVjkyVjI1YkpZX3lvNHQ0MkZublYwc1RNXzQ5bXNfSENhSDVIcURn?oc=5" target="_blank" rel="noopener">Presidente Lula sanciona Projeto de Lei que institucionaliza a Força Nacional do SUS nesta quinta-feira (17/12), em Brasília - Governo Federal</a></h3>
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:19</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQRFFfTFpfd3UwcEZtN0JQeEZzNmRUSnJCVE9IQl9Qa1E2MEZUa3lOWWczVjVmVXBIdXRrLVFaX01RYTg0OHMwQjlyZ0FLYnViTEhqRzhoemt0UWRBVHZDYmF6bXRtdHRaOGI4N0tyY0c3eGl3RFlmVGtHQmxTUTdJaDlVcVVMakcxbFBaLVR0N1ZsODFaMnlYUGROd2V0WmVjbXRrczRyczF6RktQczhQbUhaTdIBuAFBVV95cUxPSzRaX2d1R0JGUWRnVkFUS3NxVTlfWWVEN2FCc2swUFBGSnhSZnRYWnVTajJxcFFrUGVzSlBKNi1CN2lEbDJ2dDVIOUN4N1I0ZHJ2V21NSGV3dU15T3lNVXZ5M04tYlVpSnFRUEhnZ0l3Tk5zZ1lKUFdPX2xPaXVuTkVXakFFYjJ2WE5LY19sZUlOQVZCYzh1V0VFcDRjamZrZUJkS2ZBeGtVNHl0cGFpa2R4Ui1YT2Zx?oc=5" target="_blank" rel="noopener">Márcio Elias Rosa aceita convite de Lula e será o próximo ministro da Defesa - Estadão</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>07:01</span></div>
+              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>09:20</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPQ1RaUzBDTERkdXplMjNHbVNTU1dMbTdNRU01bUg4UWgybWg0enk2WFV4TXNpTnNTQXFJREF2dUhtOFNwV1R6RFJNS3ZSa0huSkpfRlZpY3JobWl5bGxvMlpKOHhhMGtncHEzOTd6RlE5YnVlTGQ0REJhZVptY0RkZGN0bC1QUHBselNkWnFiVVM3bDdSc1BRWU1jUDhPaWMtdExaeU4wRQ?oc=5" target="_blank" rel="noopener">Ao vivo: TSE analisa candidatura de Deltan Dallagnol ao Senado - Poder360</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>10:51</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOZldrMGhuc25KM2pWUjBLTHlQRmJ1Q0VRempMLUlwbHZna2xDMkJERXFrbUNMMXhVM0x1bXlqNVJzdFYyQWt3bmp6eGpMR21pVzFIdHNtT0h3bklHZk1pYnRObDlJbjhJZk5rY0tMYUdyOTJnWlRoTjFOVFI5NWZEeUlNYU40R0JpUG9LWUJ1U18xMW1OY3YxWVc3aXRHd1FKanZv?oc=5" target="_blank" rel="noopener">Dino devolve a Fachin processo sobre Moraes no caso Master - Poder360</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>10:18</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPS3lDbmk2YTRPVDE0UnQ5UnVEN2FYcXo5S2pYa2hFWE5nVWdWYkV5Y3pkSzRSVXhOek5xam1mVUswemtiSkRTN2hBWTBnV3dZTmtHcm9mYW5FcE0wZDh1QTJKdnFpXzZqN3V5eEYybkE3WW1EU0haUzhBaTJ5Y1dQUi1iVlFhaXdjQllOXzhDWVJUa1p0UWdBY2ZXTlRCdWRmcXdPdEt0cHYzVnRr?oc=5" target="_blank" rel="noopener">Flávio Dino abre caminho para cassar chapa de senador do Maranhão - Poder360</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>05:59</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPTHhZRFlYdHVJZkt2aG1EM09aZ05HTldWa19JbkZKeXMwc3VrN0dWRUpyU0lEZHoxOHlMWThsdXZmd25pQlpheEZxXzFLNnlLNngyTWltOGFGY25GenFiMVd2bnBiQlpfS01RYU4xbTlteXlOUEUxckRidy1sVlFFVEJ0VDhJbjNZMXIwSE5SdzVBUHpQZU53X3h3?oc=5" target="_blank" rel="noopener">Sob Lula, 53% não têm R$ 500 para emergência, diz PoderData - Poder360</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>09:22</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOLS1fTkRFNHBhVzFmdVVQZENQSHdWMG9pMEtENGZZanhyLXhpbklEVVJicmx1NFpieWVOZnp2N2M4RzdlSEkwRGprOGRRV1NaYjBPME1XMkxISnA1NDVWVTEyRmJuM2k4b011bXRaMHgwbUNjNzNEWXo0ZWZWWnplSUF3Q2YwNjBVdDhsb0NjaFFCMnU1Y2VDalFldkg2R3gzZzNmbk1n?oc=5" target="_blank" rel="noopener">Bolsonaro pede redução da pena após STF confirmar dosimetria - Poder360</a></h3>
+              <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>10:35</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinwJBVV95cUxNVEo2UWZhUlcxYW1rQ0E1NENkQ3J1NDk0RVdzTTZqeHdUQUlpVmJteXg2NTN2dEE2dThqTVlWcERkWUdSY3JINkZ1TlV0TWFSN2E2ZzE4aFRSZFIwMjg3eGstc0dTYk5jV05Ua29KUTNGTGJYajFVZEwwci00MDFlaXFFYWtZVXRsZWpiVExPWTVRWjFFbXhueGZjdzNNQ2tFUHk2ekVxOEVLZ3owRktHcUo3X0J1VjFUTS1lWGhCQ3RHbXVmTGgyeVFfek1NR09UYjdWXzUtM2VNc3h1NVdBN1ZFallUSEk4TDE1dlEzQTVCSXU3a3BFOXVFTXQyb3JQeGNWN2llYURySjB5ZVFvVlJjVGdFUEVNS1BxaHItQQ?oc=5" target="_blank" rel="noopener">Ministério da Fazenda participa do Fórum Norte de Economia Circular e debate financiamento da transformação ecológica na Amazônia - Governo Federal</a></h3>
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>17:32</span></div>
@@ -352,11 +392,7 @@
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>15:58</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNYlluOTc5ZXYtVFJjSDBWYTk1WHdGNEZoSllCN0JqS3plSncySndxSXZHYkc1N2xTdnV4d0FCTXpFWklmenFnN1hiZHBKd0wzTDM1Yzl4ZU55cnRqdmlHaVFzUFBUV0dTTTdFWGtFaGc1enZVcmphbWhlWkN3bGllQWJNOVd0OW5NZDhoa1V3NDlENnVNZnllVFRZc0R6alJDWnNpSWFscTYxV0VRQVQ5MktPbUxFZ1NVb1dWdHMxTmVmYUo2N3pwRXNZY3pEUjVYWGE5NER4eDRlei13YThDSDdB?oc=5" target="_blank" rel="noopener">Ministério da Saúde inaugura Polo Base para reforçar assistência a indígenas na Bahia - GOV.BR</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>19:00</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQemszNjhxbVJNUXlFcEdMUmZSQWdmQy1pV3lHVEYzT2xFWDJCWUlSR24wc1Z4VVlmcXdYLVN0Vnc1cGFXV1FNUDlKR3RpODkxNHBvaTMzTDItTUU3VkRWMFZ2aXhzMzJNT0JvLXA4UEIzTy05UTBGT1BpZmtpRXd4ZjlVNE5WSlVFZTNhN05ZZkdmRHZsME9WYU5BRGx1OXptZVR0SXV3SjE0QU1Pb3ZGZ1dnWWpkQjl4X1diOXIzYjFfelpGcGRUMExWbzdlU2d6V21lTVVmbw?oc=5" target="_blank" rel="noopener">MJSP e UFBA mapeiam misoginia e violência de gênero nas redes para orientar políticas públicas - Governo Federal</a></h3>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNYlluOTc5ZXYtVFJjSDBWYTk1WHdGNEZoSllCN0JqS3plSncySndxSXZHYkc1N2xTdnV4d0FCTXpFWklmenFnN1hiZHBKd0wzTDM1Yzl4ZU55cnRqdmlHaVFzUFBUV0dTTTdFWGtFaGc1enZVcmphbWhlWkN3bGllQWJNOVd0OW5NZDhoa1V3NDlENnVNZnllVFRZc0R6alJDWnNpSWFscTYxV0VRQVQ5MktPbUxFZ1NVb1dWdHMxTmVmYUo2N3pwRXNZY3pEUjVYWGE5NER4eDRlei13YThDSDdB?oc=5" target="_blank" rel="noopener">Ministério da Saúde inaugura Polo Base para reforçar assistência a indígenas na Bahia - Governo Federal</a></h3>
             </article>
           </div>
         </section>
@@ -368,38 +404,38 @@
           <div class="lista">
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
+              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/roberta-acioly-pede-continuidade-de-projetos-em-despedida-do-senado" target="_blank" rel="noopener">Roberta Acioly pede continuidade de projetos em despedida do Senado</a></h3>
+              <p class="item-resumo">A senadora Roberta Acioly (Republicanos-RR), em pronunciamento no Plenário nesta quarta-feira (16), fez um balanço de seus nove meses de mandato e ressaltou a apresentação de propostas voltadas à saúde pública, à proteção das mulheres e aos direitos das pessoas com autismo. A par</p>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Agência Senado</span></div>
+              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/carlos-viana-faz-balanco-dos-oito-anos-de-mandato-no-senado" target="_blank" rel="noopener">Carlos Viana faz balanço dos oito anos de mandato no Senado</a></h3>
+              <p class="item-resumo">Ao se despedir do Senado, nesta quarta-feira (16), o senador Carlos Viana (PSD-MG) destacou os oito anos de atuação parlamentar e defendeu o diálogo e o respeito entre diferentes posições políticas. Em discurso no Plenário, ele agradeceu aos eleitores mineiros e aos colegas e afi</p>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Agência Senado</span></div>
+              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/dra-eudocia-encerra-mandato-com-balanco-de-oito-leis-aprovadas" target="_blank" rel="noopener">Dra. Eudócia encerra mandato com balanço de oito leis aprovadas</a></h3>
+              <p class="item-resumo">Em pronunciamento no Plenário na quarta-feira (16), a senadora Dra. Eudócia (PSDB-AL) fez um balanço de um ano e dez meses de mandato no Senado. Nesse período, apresentou 70 proposições legislativas, das quais oito se transformaram em leis. A parlamentar destacou iniciativas volt</p>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Agência Senado</span></div>
+              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/reducao-da-conta-de-luz-na-amazonia-legal-avanca-no-senado" target="_blank" rel="noopener">Redução da conta de luz na Amazônia Legal avança no Senado</a></h3>
+              <p class="item-resumo">A Comissão de Serviços de Infraestrutura (CI) aprovou, nesta quarta-feira (16), um projeto que destina parte dos recursos pagos pela Eletrobras à redução das contas de luz em estados da Amazônia Legal. Pelo texto, poderão ser beneficiados consumidores de estados que tenham mais d</p>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Agência Senado</span></div>
+              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/plenario-aprova-politica-nacional-de-bioeconomia" target="_blank" rel="noopener">Plenário aprova Política Nacional de Bioeconomia</a></h3>
+              <p class="item-resumo">O Plenário do Senado aprovou na quarta-feira (16) projeto de lei complementar que institui a Política Nacional de Bioeconomia. A política busca estimular o desenvolvimento econômico a partir do uso sustentável da biodiversidade, unindo inovação tecnológica aos conhecimentos tradi</p>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Agência Senado</span></div>
+              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/tereza-cristina-exalta-o-legado-politico-de-esperidiao-amin" target="_blank" rel="noopener">Tereza Cristina exalta o legado político de Esperidião Amin</a></h3>
+              <p class="item-resumo">Em pronunciamento no Plenário na quarta-feira (16), a senadora Tereza Cristina (PP-MS) ressaltou a trajetória política de Esperidião Amin (PP-SC). Ao homenagear o parlamentar, que se despede do Senado, ela reconheceu sua experiência e sua contribuição à vida pública brasileira. —</p>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-prioridade-habitacional-para-familias-de-jovens-com-cancer" target="_blank" rel="noopener">Vai à sanção prioridade habitacional para famílias de jovens com câncer</a></h3>
               <p class="item-resumo">O Senado Federal enviou à sanção presidencial o projeto que concede prioridade no programa Minha Casa, Minha Vida a famílias com crianças ou adolescentes diagnosticados com câncer. O PL 5621/2023 busca enfrentar os danos que a habitação inadequada pode causar aos jovens em tratam</p>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Agência Senado</span></div>
-              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/mp-do-desenrola-brasil-3-e-modificada-e-volta-a-camara" target="_blank" rel="noopener">MP do Desenrola Brasil 3.0 é modificada e volta à Câmara</a></h3>
-              <p class="item-resumo">O Plenário aprovou a medida provisória do programa Desenrola Brasil 3.0, de renegociação de dívidas de pessoas físicas (MP 1.393/2026). Um acordo permitiu a retirada do texto dos dispositivos que previam multas e outras sanções por práticas abusivas no mercado de combustíveis, po</p>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Agência Senado</span></div>
-              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-define-integrantes-da-comissao-representativa-do-congresso" target="_blank" rel="noopener">Senado define integrantes da Comissão Representativa do Congresso</a></h3>
-              <p class="item-resumo">O Senado elegeu, na madrugada desta quinta-feira (17), os senadores da Comissão Representativa do Congresso Nacional para o período de 23 de dezembro de 2026 a 1º de fevereiro de 2027. Formada por senadores e deputados, a comissão representativa é o colegiado temporário que respo</p>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Agência Senado</span></div>
-              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-reajuste-para-funcoes-de-confianca-do-tcu" target="_blank" rel="noopener">Senado aprova reajuste para funções de confiança do TCU</a></h3>
-              <p class="item-resumo">O Senado aprovou, no início da madrugada desta quinta-feira (17), o projeto de lei que reajusta em até 40% os valores pagos pelo exercício de funções de confiança no Tribunal de Contas da União (TCU). O texto segue para a sanção da Presidência da República. O projeto (PL 5.808/20</p>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Agência Senado</span></div>
-              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/aprovada-regulamentacao-de-corretoras-de-ativos-virtuais" target="_blank" rel="noopener">Aprovada regulamentação de corretoras de ativos virtuais</a></h3>
-              <p class="item-resumo">Segue para sanção presidencial um projeto de lei que regulamenta as atividades das corretoras de ativos financeiros virtuais, como as criptomoedas. O objetivo do PL 4.932/2023 é coibir fraudes e lavagem de dinheiro no setor. Aprovada pelo Senado nesta quarta (16), a proposta surg</p>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Agência Senado</span></div>
-              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-regulamentacao-da-rede-nacional-de-dados-em-saude" target="_blank" rel="noopener">Senado aprova regulamentação da Rede Nacional de Dados em Saúde</a></h3>
-              <p class="item-resumo">O Plenário do Senado aprovou projeto que institui em lei a Rede Nacional de Dados em Saúde (RNDS), estrutura que permite o intercâmbio de informações entre serviços públicos e privados de saúde de todo o país. A rede também dá suporte às plataformas do SUS Digital. Atualmente, su</p>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Agência Senado</span></div>
-              <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/prioridade-no-minha-casa-a-familias-que-tenham-criancas-com-cancer-vai-a-sancao" target="_blank" rel="noopener">Prioridade no Minha Casa a famílias que tenham crianças com câncer vai à sanção</a></h3>
-              <p class="item-resumo">O Senado Federal enviou à sanção presidencial o projeto que concede prioridade no programa Minha Casa, Minha Vida a famílias com crianças ou adolescentes diagnosticados com câncer (PL 5.621/2023). A proposta busca enfrentar os danos que a habitação inadequada pode causar aos jove</p>
             </article>
           </div>
         </section>
@@ -418,18 +454,6 @@
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYlJLQWVMNXhxUUhmLWpwNWhCN1hHeTEyWUotNjVxZlYtYXJjNEllZENIZ0pFT0szQVZvbUxOSHMzWkc0MkhPQ3g4TVVRUjdueVhnazA2c0VnVC1FRkxIczlDQndiV0l3eGZTRjMwcE9BTVZpSTZSOFJEZUpLc2E1VFV1UWJFb3d6aFZQeGtSU1pwYS03VDd1Sl81Rjh5Y21KTV80ZGUtcnI?oc=5" target="_blank" rel="noopener">STJ desatou nós do Direito Societário, mas ligou alerta de minoritários - Consultor Jurídico</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>09:45</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZ0o0dGtZZXhNNzdvdXJvdlBtZjJ6WE1FaDcyYWtpMDMtWHRIV2JTOFRJendiX0VfWWxVT1BDVV8xRHoxZkJiV2J5MmxDQXVQS0lQM2I1RERaSWtBaDlCVXpEQm5kZ3FPNEpWQmdUYzVvQlVNRGVzVlg2Y2pkcTJUWWJodzZmSWdMdHVYMC1OcEtSaGxzSjM3bHBZcExmaDJ2ZDFGMlNyZE85Rk5OMGF2Q1R4VTJSYVJTektvbHJCbVh6RUJ3WEQ5SQ?oc=5" target="_blank" rel="noopener">Dias Toffoli nega liminar para adiar cobrança da CBS e do IBS em 2027 - JOTA Info</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>13:20</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOTUUycmxWM0FYQkdpNHNOYmp1OVpMYmxrMmxBWU5DcnJRZV9YNW5VTGJVYTFLeGFDbU5zc25sMFVvV3FPR3hjOUhpM3JVT3pZMHVSNnAyX0IzV3ZJVkxmaWExdFpKWUUycGtFU1N0ZXVSOFRWU1ZVLVFvSjdMSkF2ZUV3dk9RbGx1WDN4NE5fRVRyc29ldGNTRjQyeXM0eXFRQXc?oc=5" target="_blank" rel="noopener">Quem autorizou o STF a julgar a perda do cargo de todos os juízes? - Consultor Jurídico</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>13:02</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSlJwRldPbEY1d0gzS1IyLTlEcDNvTXlsbzVIcE0zZGdvWFpLSENUbHJ1a3RCQTAwSklWR213X0VGZExjTXVUT0FQcGlIb2gyLS0tVHJlenp6MVVncVVXdTA4bTltVE9FaE9sZUo2bE1wbmlaVEg5a21EbkZCaXNuUWxTS0NGLWJBMTl5Qk85TW03MWpQYWQyajFKR2x2OWlzeWF4czZzNndrOWc?oc=5" target="_blank" rel="noopener">STJ julga se tempo de domiciliar conta quando preso descumpriu condições - Consultor Jurídico</a></h3>
-            </article>
-            <article class="item searchable">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>19:56</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWFgxZW41RFc1WDVpbkFmOUtBWHZDdGkyMDg4bWItdllncXA0WXppbTBqbDZObnRhQlFUR1N0V1ZNRVZWYk5WdEg4M0VyZ1YzdExybERTT3dZdHNJN2JsZ01XRU5UWmJxbnBRa0RvU3hQcEI0RGVFeGtfRldtWmZkT1ljM2xuRkdBblFpdWF2UFFLSEs3bWJMbFRuNXFxamFqYzVqX29yM3QtRzQ?oc=5" target="_blank" rel="noopener">STJ julga se condenação por associação ao tráfico afasta redutor de pena - Consultor Jurídico</a></h3>
             </article>
@@ -438,20 +462,32 @@
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOMi14RVdhSG9xSnREd3c0SG9VWmJDYWYzQXBaR3pJVUNFcVFWRHJUWVNsd2J5VUlpcVluVDZlUldWeGtROXZPR01kWTNZelJzX1I4X3VWOXhTTEd3MmNsMHJlaEtVVkRpcTZ3TjdlY3otZml0UHNKZjY5WWpPdDM5M2JRbVpMM2p2T1VyZVRmRXJyY2F1NlBKYnFYT1REQ1NMUFgw?oc=5" target="_blank" rel="noopener">STJ analisa se INSS deve pagar auxílio por acidente de criminoso - Consultor Jurídico</a></h3>
             </article>
             <article class="item searchable">
+              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>10:13</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ2RpQTFiZFlRSGYxbkM0RWZmcUlEM3FTQWMyTlRyLXBydC10bFpjU1psSkc3S3pwZElBa25lRGNqUW1OWGFCejMwdnh0ek85ZzBMQWUtaEt0cTV2dE1nVXlrdWxLd0Z6WWlVUDI5Uk5aTFVELTRsT1NwUFdlRG1yNGJqT2Zxal9DMUczTGNJUnVDUkREc0hLQUFnV01yVk8zRUJQY1QzSWhaSWJlVFkzd2p5NW9ZektBSHh6eHVEVUFkQQ?oc=5" target="_blank" rel="noopener">STF julga decisão que negou adiamento da reforma tributária - Consultor Jurídico</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>13:20</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOTUUycmxWM0FYQkdpNHNOYmp1OVpMYmxrMmxBWU5DcnJRZV9YNW5VTGJVYTFLeGFDbU5zc25sMFVvV3FPR3hjOUhpM3JVT3pZMHVSNnAyX0IzV3ZJVkxmaWExdFpKWUUycGtFU1N0ZXVSOFRWU1ZVLVFvSjdMSkF2ZUV3dk9RbGx1WDN4NE5fRVRyc29ldGNTRjQyeXM0eXFRQXc?oc=5" target="_blank" rel="noopener">Quem autorizou o STF a julgar a perda do cargo de todos os juízes? - Consultor Jurídico</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>11:18</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOYlZvdFRDcHRVSUp4M0wwdVBsR0prOXhLQldITnpGVEZNR1pBV2RlUVNZbkt1OHdWVEdCNlFFLUJCeGVodE05ZXRRQkdIXzViN01ZSWdNZG5aOWg3NzhTTWVMdEI4YlYyOFQxejI3eUV0VFJ0TEcyMXFMeThERE0wbks0RFVIdEdNOXltNHQtZ0U5cHo5QWpDRzNEYVI?oc=5" target="_blank" rel="noopener">Custas judiciais encarecem: STJ ainda é o Tribunal da Cidadania? - Consultor Jurídico</a></h3>
+            </article>
+            <article class="item searchable">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>18:55</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNMXJOd2Rxenh6bWFnNHBOX2NoZVh6SGJ1d0drVlFEMDYzRW9DVkNkenhXbWg1ek5EMEZTTU5ndDdGa1FlYmdfeEFBcjlVUTVlZ0JjUWdJWXZDekNuSVFyS0phRFYtZVZBYVVoUGZHMFNnaXljcUxwZFk0MWtfRVAwbGtmWXlqVDRTbXFXbmV4bVNGUXg3SGUxeFV1MmdrVzl0Q1htZWJkRjlxVUJXaWhNYg?oc=5" target="_blank" rel="noopener">STF suspende julgamento sobre cigarros com aditivos para tentativa de acordo - Consultor Jurídico</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>11:13</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQWS1fX29fb0NsRjN6Q2RsYjF3cWRkb25ma3lRc2lQdnF4Vk9MWmVKSjRXdGlRdEdwNWFCU3gweUd2V19Vd3BSMDBXZm16VWdTSWFSQTR6QmFwcEVKQi10N0RWMk9RQ1UyLVBvWUgyMV9YcF9qaHdDaU9BSC1BMXpuNVplek05aTFkdl94SjJsWFNOb2Q4VktPUFhFSFY4NTQ0YmFTQ1VLLUcwRUVPM1FLQmdqVG94QnBTMGdjekpMWlE2Q19p?oc=5" target="_blank" rel="noopener">PGR tem 15 dias para dar parecer sobre julgamento de ministros do STF - Agência Brasil</a></h3>
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>18:53</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcWc0U3I3Tlg3UWpIVFNYc01aR3N4SURxOFpwTXAtSUp0TzBPX1NWQ1hCem9yM1d0MFBOeVRSd2dDRzFpazlBS0c0QWlfYWJDZkZYUUxxcDJIRFRjc2d3c0JIQkZBX01CdXhLczdlbnlZZFhtSFMyTHdCRWJsOGhnSk9UWVFib2xrQUFPbW9PcmI3c1h3bF85NzF1U0NNQmotelhfaUk3X0JaR2lFTTZWNGlaNWl1cVZaU3RxTWgzNnRmZw?oc=5" target="_blank" rel="noopener">STF suspende julgamento sobre cigarros com aditivos para tentativa de conciliação - STF</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>20:19</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPVl9lYkJIcFNyUEo2NVN3aG1WUDU1S0wyTWJnajhTQV83M3k0aHJNQ3FzQ0h3UzNFVVk1Vnk0c3JGaEp0ak13ckpaczk2MkxRWHVrT3VsdTQ5dmpwQ2NIVjNRc2kyYzRzcU9UQkNsdi1nVmxjM0dfZmswcnVjTUUtY1FFM2hmVzctWmt5SV9HbFZRems0SDF3MUpBZnpYbHo3Z2E5RHQyODZJel9nZUR6MkdEbkZRRHNpQkV0UTFOOUN0cm1U?oc=5" target="_blank" rel="noopener">STF conclui julgamento e valida Lei da Dosimetria - Agência Brasil</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>03:30</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxQVVY1MW5WSzc5VUtkLWpRMERYZlU1OU90UDJvUnhxc1haMXc4eWNOTFltaHFFS3A4WVhOVlMyWWJkWVNWcklra2FoNUlSNF9ydkxKOXdETmJyNTVsdHRvX2EzUHV2R1h2SzhkaF9JcThYN1FFVEstY0VpZ0J2cGttOVlUVmxvTG5jYnk0N2Ftd1BOWEpCMldfVFdLMjdPWUszdjFmbUQ1aTI4U3hJRkVHTExCNlFGTGVTUVdxQ2Fqb3MtSC11MFVjMUlJQzNhWWZfem1lTkozVDczYWpSY3A3MWx1OW9jRmpEeUlj0gH6AUFVX3lxTE01Vkczc0EwWHNXNVB4Mk1yRmU0aGFGTTlHY3BMWmFKSTlfNEhxZGV3LWNnWnR2eUhHMWtXZGlFMWlwNHZ3d2VlT25SNXBMU0c0QmxrQWR3NThqaXZkTjgxMEZJZVJ0RFpxZjI4ck5VR3V5bllFd1VZU0g1NWd3VzQ4SnhZVjg3elBwTkNDLVhsUm9RbHRVTWFsUU1xUndHMWhVQ09NanFpUUlfZUpGOVZ5WHJRTk50akJLM2p2N1VxWTBMQ0FybGNXNzNEMVgxTmdDcThVNUNsV3hXazl4YlE0QU5ubXUyZ3Z4U1pBZzU2SVB6QjR5ZHZYVGc?oc=5" target="_blank" rel="noopener">Decisão de Fux expõe novo foco de tensão no STF e põe em xeque &#x27;filtro&#x27; de ações criado por Fachin - O GLOBO</a></h3>
+              <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>01:22</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNLTJiUnpvQURFSWttOGh1TzNEWDYzODhiNUhzMmgtZ1NWVHptcGFhSmFjV3VzbDFFMkE1Y0x2bzJseU1rYk9ac3RXdElsZndiazl2X21BVGc0Mk54SE5wVDRZMEJSWS10RWtkQ0plN1Z2UVpaNDNMZFVKQWw5Y2dhZzd4UDNsZVFIQVh2b0YzWXpRRkVlMDRBWk1mSUNTNm1HUkE?oc=5" target="_blank" rel="noopener">STF conclui julgamento sobre escala 5×2 com flexibilização de regra - Sistema FENACON</a></h3>
             </article>
           </div>
         </section>
@@ -462,12 +498,35 @@
           </div>
           <div class="lista">
             <article class="item searchable">
+              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>09:26</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ1JyWVlBbmp5b2VmQTl6OWZLM3dZV3VIazAtZUo2aWJyT1dxX2RiRmdid0ozbW9nSG9PX2JRQ2ZlT3ZJcW9KbUVfVU1jZW5PNzJDNk1lOHFXQ2hYRzNGNlpKOXVTN21qVWtOU0pzRWNDeWpKN3M0MFJCUTFyeWw5NWZ1aWtUNFAta2gxSnpaMWhTT1BsUF9Ya0VRZzZPa3BLSENwcUF6MlZLajdxeXkzcGp0V1hYZkNtZ00xYWh2V044WDhUaWstTnMwcV9rUnRIbUxuM3dyZ3o5SjhtUnRzcGxB0gHwAUFVX3lxTE02WXF5MnpqVXFmbnNQa25KS3JoLW95RzBvX2luMjVjejRuU2hKUThVdG5YaFpHTjdKMmRieTJ2WkRTZTVvMHh2XzAyU0JORHVMTzFXUjVrQzQta2R6YmNWcHFCcnpSQU10dDYwcEFsN3ZGZzd5dDRReUdYVzNpZko0TE1RSW42NExsejN1SnUwdHZIRTRVWHUzejE1OTlTaGNlWXpCSWp6THdFeWhpZ1lYT1UxbklZLTA5TVdTdmhscFpFR3Y1dHBfeUxTSlJNMDJQUVlMX2drSEZNMEItbFlWM29ETUxNb3N5TkZDSS1WUA?oc=5" target="_blank" rel="noopener">Senado aprova medida provisória que cria o Desenrola 3.0 - G1</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>11:05</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbHNDazNIUktKMllwSExEMDdQbDIzTi05N0drM1JWVE1ZTHdVYzl2VmZZQWRBU2pQeUxGR1Z0cUN5clVsRjR3SWh0a3RFN2gtbERaREs5dWdkMTZDbGtNZjY1WjlFQjlzN2hZRVBLaGV3Q3lzVmtQa1lEX0lPVnFmcEJlQmVHa1lYLTZhNzFVRmdlblJMTXdHRHRxS1VEMWxZV0w5YlVIQVZSTnJFS3F1WnZ2dW9JZFlPMkEtU3pkZHVldDc0UEliSDlGM2l6MTVsYWpTQmphbnhPcTVTbXJwNWRzS1U?oc=5" target="_blank" rel="noopener">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial.
+
+A MP autoriza a União a destinar até R$ 15 bilhões para comprar dívidas de inadimplentes, com estimativa de alcançar pelo menos R$ 150 bilhões em débitos. Diferente das edições anteriores, o governo poderá adquirir as dívidas direto dos credores e renegociar com os consumidores, com descontos de pelo menos 90% nos leilões.
+
+Entram dívidas abaixo de R$ 10 mil, em atraso entre 720 e 1.645 dias, incluindo empréstimos, comércio e contas de água e luz. MEIs também foram incluídos. O programa vale até 30 de junho de 2028.
+
+O Gás do Povo, que garante recarga gratuita de botijão a cerca de 15 milhões de famílias, fica prorrogado até 19 de novembro de 2031.
+
+Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
+
+#Economia #Desenrola #GásDoPovo #Câmara #G7News - Facebook</a></h3>
+              <p class="item-resumo">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial. A MP autoriza a União a destinar até R$ 15 bilhões para comprar dívidas de inadim</p>
+            </article>
+            <article class="item searchable">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>21:55</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQVHhUYVRtMFR2YU16SHNWcDMzeVFzLXVSY0ttRUdSS3hlY18zZGpDcTkwLW9WNjJ2X3V4eGJ1eTJHS1hjQ19ZWkR2VGpySEtUTndBay1lZVh4ZkZxNWpOdzgzc3lELWkzdWdmQ3FVUHlLWEppanhla1I2NFl4bkJMVVl3NWlHZUYyNHEtdjJXM3hHMFJLQ2FFMy1ud0N2djNXcFYwUkJYbjVjUGRNaVBn?oc=5" target="_blank" rel="noopener">Senado muda medida provisória do Desenrola 3.0 e texto retorna à Câmara - CNN Brasil</a></h3>
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>21:35</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMTFJNnhkZVotTVQ2eFRiNGxvVmdUYnB6bWdpeFk0ZExUQjFMYUlKV1VtZ1JfWmpjcEtMaHJkajloUmdWTm9idnJkREhYS3FBaEVxeUNSR3JGbWFidzBIV0VWU0NEVURBUDk2bmpVaHl2cUFOU3puWXN0Z1Z2b3BPR0o4QS11OE1OVlpoS21CY19ua0twZjEtSE9VOHlRZ0tRNFZ3WERIN2lic3IzM0syNXpPaFhVNGlyZ2d3SENzZVltRzd1bFpSYXNCbVQxRTFKUzJtUlVyNXM?oc=5" target="_blank" rel="noopener">Distribuição de recursos de big techs será definida por decreto presidencial de Lula, diz governo - Estadão</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>20:47</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTTF4Y0tURzBSTzI4anFJQXJaNnhCWE9oVG5iOUExMjBkdUtfQjRSMUdGNzF1WVZVM3M5azdwWXpiLXZYTFRGaTQzRUxLYnB1bTg1bmJyd3B5TmpXTDlZX0RuREgyenhySDNxRlROQllVNHJUa0laUGxhcXg5cG1CZmxVZTk4YlI3dzk2b0FRcUFfbGc2MjlHVFg1RjJ2c19yMzZlWGtHU1RodDlGdXRuRUlEMHY5RXotOGpud3Rla0hiQQ?oc=5" target="_blank" rel="noopener">Imposto de 12% sobre exportação de petróleo é estendido por 60 dias - Agência Brasil</a></h3>
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>01:57</span></div>
@@ -478,20 +537,8 @@
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxNWWI2R29uMmR0NlM4b2N3dFM0UDRzenpqRjYyTjNxa3Z0STdEalB0czJjRWduNFpTaXVqYi1LcHk1eTVXZEVadDhBUlh3M3YzUUxwR1VYZEoycFV5TXpsVDFzOU1UODJBbDN1LVVpUGVaQ3NwRk0zd3h0R0wyNkYyb0JiaDZmejd3NVQwUWQ4MTd2MW4xZ2FPbVJtZzJxTGhIMlp0SldUdzBwNDF3WmtWNnFHRWZpZ2JIeWdiWDh4YlVWUWVSbXFPa1E0WndIam9vcXRvWjA3U2NSS0xrM1l4TXU1UWctV1RxVzJ2YQ?oc=5" target="_blank" rel="noopener">Setor de transporte solicita veto presidencial ao corte de recursos do Sest Senat em meio à implementação da Jornada 5x2 - technibus.com.br</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>20:47</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTTF4Y0tURzBSTzI4anFJQXJaNnhCWE9oVG5iOUExMjBkdUtfQjRSMUdGNzF1WVZVM3M5azdwWXpiLXZYTFRGaTQzRUxLYnB1bTg1bmJyd3B5TmpXTDlZX0RuREgyenhySDNxRlROQllVNHJUa0laUGxhcXg5cG1CZmxVZTk4YlI3dzk2b0FRcUFfbGc2MjlHVFg1RjJ2c19yMzZlWGtHU1RodDlGdXRuRUlEMHY5RXotOGpud3Rla0hiQQ?oc=5" target="_blank" rel="noopener">Imposto de 12% sobre exportação de petróleo é estendido por 60 dias - Agência Brasil</a></h3>
-            </article>
-            <article class="item searchable">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>02:04</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaEJ0bElySVRTU21Ob0I2ZGdIdGctaFowcmJnZnctWG9ROFVNT0VUVE54dzdaTDZpRHdiaDc5YkFuaDBkdFo5N1h3YlRnYjBFaGJhOTR1bmVwbUZOTGdwUnh4T2pydlRBelRHNThvSkF3QlNrYUlNcU95bDdvTzhRQW4xQnViSHNpWWY0b2Y3bmhfd25kQWtvVUF1VWdnQVlTY2Y1dUJQb0Z3VHNfdWpnTmI4ZklaSTVXQXdBNlJYMHJmMXZiOEdsWjBNMUxwb3pzMDduaHBjRlZsQQ?oc=5" target="_blank" rel="noopener">Câmara dos Deputados aprova Medida Provisória sobre o Desenrola Brasil 3.0 e prorrogação do Gás do Povo - Portal VV8</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>11:55</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxQX19QcWpXbTZ4djFtbm8wS1NTODlQdXYtVTI1OU50Q1kycGF5THBvTzNtYURaTHJXbkNWb3FucGp6ZFdmOF9OMzNfSm9UZjVieGVDdHI1UFRYblVjUTIzVzI4RkpKeGVhZXYzNlRzTzRhMEFrZ2h0MmM0bFNVRnU5YktJTDZiaWV6bDRZMnBHWnhkaVQ2U1FQYWtZR1djV05LakpUbFFCTHl6QkJwMUs4LVU0N0RrektHN1lnMldFWV9GTjIxYUhJSDVoVGRtZ2dJUlB0aTBkRHRvYkk?oc=5" target="_blank" rel="noopener">STF conclui julgamento sobre validade da Lei da Dosimetria - STF</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>20:30</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPZTVNQ2tPN1NyaXhEMGdYaUdaalo5aUJQQ0xSNEhuWlNCZ2ljV2NpQ1BaNG9OWUYzVl9WTzdxV2dlejNNWV9ueXluQkpGdmhVYW4tNzMxSm9PZ0pqTTBoQXd6NEQ1Ymtsdm9nekJZb1Q5NmcxcXlCX2xaLUFvdFpud3FTN3J6VDFPQlFIOUNLTXZocW9JeTZRWFJKbjRDUDVNMFZXek15cU5idU5ETlE?oc=5" target="_blank" rel="noopener">Governo prorroga por 2 meses imposto sobre exportação de petróleo - Poder360</a></h3>
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">Diário Oficial da União (in.gov.br)</span><span>03:00</span></div>
@@ -506,16 +553,16 @@
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNVXlNelJ2VjlSb1R3QV9IN2R2RXhBaFZsWnVaVV9ZUEVxTTFEemZwYllMYlVVZmtiaVduQnlzVDktcHAwRU9idmVtWmp6VWhKdkZFQllGZVNOenJsODdwYzRTbWt0NHc1TmxUMTNKUXFSN21zZGwwN3dBRlpJanpSRURvS2JDeEhxVW44ZjA4MA?oc=5" target="_blank" rel="noopener">Portaria MEC Nº 102, de 2 de fevereiro de 2026 - Imprensa Nacional - GOV.BR</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>08:09</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQV3pIeDAxWDBhMm04ZFQzSkZfLS02WWZtNnk4eTBtS0FqZU5QTkdXek4xcUVQbUthbXBJOUVxMkV6VE1NVi1TZW1yU2ZzdmtlMTMzb2ZGUnRwRERkbDJiTTYzWU52N21PdmtWZHJBekJhMXBocEhGTTBjTXZIR1hDMlJkQm4wcXF5b3dURGhXTTVSSzJidHRRWTV4SGRheW5zUTVmLTJNWk10ZENRbmNPcFB2RjM0dFd5SVgxU3MwWllsTHl4Y0RRaQ?oc=5" target="_blank" rel="noopener">Representantes de Sergipe desembarcam em Brasília para a final da Olimpíada Nacional de Empreendedorismo - Secretaria de Estado da Educação de Sergipe</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>20:59</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPbFRDeHVPbzZMTVI2R0VYNERZQkNYYUxsR0Myb2ZCTXhCWC1nYjducXgxX3JwOWd5cEpEX1FUSnZHOE81VmdZZWdNY25RTGJPNlhQRDdXbzQ2RlZBbkRqSEhqR0tlOEhybHNRQ2VjOEhianZhY1dvc25STWJFNWtWSGtwQThtYzU5Zi1NbXhSanB0YlVyRGt6Y0FqRHpfZFNldHhKcnNSSnByTUV4eXZsRGdKa1VxbVFXLTd5azhlVQ?oc=5" target="_blank" rel="noopener">GDF na Sua Porta: mais de 90 lâmpadas de LED iluminam o Parque Urbano da Estrutural - Agência Brasília</a></h3>
+              <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>10:06</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPdFliOUdqNTlEMmEzREg3Q00xN2RGRWlNdEN5bmk3cmJsNm1jQ0J1bUZqWUFONngyZHdMWkxkU0ZuTXpHeHJmTWVXRVhTUktrUXJFRFNsaGlIYWtqbTctSmtXdngtZW9VZ0N3cXkweDEwUk1WaFZGbFEzbl9WeUdpUzY2WExWVGhwMFN4cUd1cFhIVnk5bkFZMkFlQU1fdEQwSEVuYlpNZjJTbnFQ?oc=5" target="_blank" rel="noopener">Propina para Ibaneis foi transportada em “sacolas amassadas”, diz PF - Poder360</a></h3>
             </article>
             <article class="item searchable">
               <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>08:08</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUjZ1QmhSQkk5ME1ITmxoR0RvdHd2TEthV1o1NmhnXzlJOVItaTlVQ2FqTG5EXzFoeEoxckhQajk2LVEtbXVocjNUZUxIM19EajVGbkJ1dXRoekdpR09SYXNGYlFxV3paUFZMX3FIUTlMcEt0RmVDQ2NkRGJjWW1WQ0RwSlBVXzN5cm5rSUdfNmtzR3ZFcl9ZMkRLUUtsNnRubG5EeHVheTRLbmhwT1BfZ2RXZnAtYTlyOVBlUmx3VkltX0tyc0VxdGVxTEVzRHpBQ282WGV3?oc=5" target="_blank" rel="noopener">Brasília Museu Aberto transforma museu em espaço de arte e luz | Radioagência Nacional - Agência Brasil</a></h3>
+            </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>08:09</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQV3pIeDAxWDBhMm04ZFQzSkZfLS02WWZtNnk4eTBtS0FqZU5QTkdXek4xcUVQbUthbXBJOUVxMkV6VE1NVi1TZW1yU2ZzdmtlMTMzb2ZGUnRwRERkbDJiTTYzWU52N21PdmtWZHJBekJhMXBocEhGTTBjTXZIR1hDMlJkQm4wcXF5b3dURGhXTTVSSzJidHRRWTV4SGRheW5zUTVmLTJNWk10ZENRbmNPcFB2RjM0dFd5SVgxU3MwWllsTHl4Y0RRaQ?oc=5" target="_blank" rel="noopener">Representantes de Sergipe desembarcam em Brasília para a final da Olimpíada Nacional de Empreendedorismo - Secretaria de Estado da Educação de Sergipe</a></h3>
             </article>
           </div>
         </section>
@@ -554,10 +601,6 @@
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kS29KLXpiMTZDcGhXc2g3ZmxIdHYyWTZmZnI5RUh4a0dhT08xT0hNZER6RDJydlE1UlJnMlZNVmRvcTc0UHE3THZzQVFJMFFhTUpib1llT0xaMnY3NUhlWW9ZclY5U25N?oc=5" target="_blank" rel="noopener">Sem diploma para Deltan - O Bastidor</a></h3>
             </article>
             <article class="item searchable">
-              <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>20:37</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9fYXJnbGtMYjRFdXhlOXM4aEktaFdCcjJ5dGo1c1BoX240bEZxOVlpM0d6TG9odGQtbU5maTlaWHhhODlROFM0M2FuQmNqMGt3ZklRZU56SkE4OTh2TklkMzBXajFzdw?oc=5" target="_blank" rel="noopener">A conta de 3,9 bilhões - O Bastidor</a></h3>
-            </article>
-            <article class="item searchable">
               <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>14:20</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNRlFDTnBfQXFKMF9odGNKTi1vd1djRERRYnFzdWQzRkVTNUhfQ3NtdVFoWkVjVFh4WWZQUXRPMDlicGRBOHJHZWlyeVFUQ3FkMHRGdUx2TWpoS2daYXdaazc5WTJCMnZFX09jbVdaSzdXVDN6NWVWSzhnek8zWmRjVW1PT2FLdmhwZGlyV2tkWm44VUlTOEZOSW9uMnlYZ2JnWnlyeXktTXhRTHh4YWhqRS1UalFjalExejB0WEtKTmZ0RVVmM0Vz?oc=5" target="_blank" rel="noopener">Fux suspende decisão de Dino e mantém diplomação de Deltan Dallagnol no Senado - Folha de S.Paulo</a></h3>
             </article>
@@ -569,6 +612,10 @@
               <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>14:18</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxQYXdnWUU4bGJxQjVmYldsS2kwZ3Qwc29RbzdNT2djUzBqY1diWnM0M01CV0RvNDJpTlIzTUpoMFc1a1RyZGlucDd2aVY3MjVWdHNZS2ZiWlpYYlFPajBUYmJWZ240R1E3bzdwd2FaZGo4QlRHdlNpMFQtUUJ0UkpMMmd5ZV9SS29PNklBdi13eVZKOGdwSUZnMDVoQUZUR3BybzlKelJfb3A5MkIwaFlsY0hCWXZWWkNKanAtS2VITXRQVW9qdWFZOWlwaVdRQjUydjRZakNiY3c5blRuYmlGd3pwVUpvaHJONGsybw?oc=5" target="_blank" rel="noopener">Traidor no Massacre da Lapa foi entrevistado por filho e neto de traídos, negou ter delatado e morreu poeta - Folha de S.Paulo</a></h3>
             </article>
+            <article class="item searchable">
+              <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>04:04</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQd2JvNWIxMW9ZVjRRc1lSLXlDclIxTjgwTEJsenpDMEJjdnljcWg3QmdUcTltM18tOC1QZUtISW9DZ3BvM19JSy1keTRRaUhXejV1RGVfcHV2RHRKRW5OZVdJU0VBOVMtb2FacndrbjhMU2lwaWs4N0JoOF9vbU1OamotX2s4MkF4eGtBTG9tTzc5X1pKak94MHFSRGdiTGlWNHZ1RkpUWElGcmxGcV9INHdnZGZQblNpcExhWURR?oc=5" target="_blank" rel="noopener">Douglas Ruas critica contratos da gestão do desembargador Ricardo Couto - Folha de S.Paulo</a></h3>
+            </article>
           </div>
         </section>
       </div>
@@ -576,22 +623,59 @@
         <section class="giro">
           <h2 class="giro-titulo">Giro dos Poderes &amp; DOU</h2>
           <ul class="giro-lista">
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQVHhUYVRtMFR2YU16SHNWcDMzeVFzLXVSY0ttRUdSS3hlY18zZGpDcTkwLW9WNjJ2X3V4eGJ1eTJHS1hjQ19ZWkR2VGpySEtUTndBay1lZVh4ZkZxNWpOdzgzc3lELWkzdWdmQ3FVUHlLWEppanhla1I2NFl4bkJMVVl3NWlHZUYyNHEtdjJXM3hHMFJLQ2FFMy1ud0N2djNXcFYwUkJYbjVjUGRNaVBn?oc=5" target="_blank" rel="noopener">Senado muda medida provisória do Desenrola 3.0 e texto retorna à Câmara - CNN Brasil</a><span class="giro-meta">Atos do Planalto &amp; MPs • 21:55</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMTFJNnhkZVotTVQ2eFRiNGxvVmdUYnB6bWdpeFk0ZExUQjFMYUlKV1VtZ1JfWmpjcEtMaHJkajloUmdWTm9idnJkREhYS3FBaEVxeUNSR3JGbWFidzBIV0VWU0NEVURBUDk2bmpVaHl2cUFOU3puWXN0Z1Z2b3BPR0o4QS11OE1OVlpoS21CY19ua0twZjEtSE9VOHlRZ0tRNFZ3WERIN2lic3IzM0syNXpPaFhVNGlyZ2d3SENzZVltRzd1bFpSYXNCbVQxRTFKUzJtUlVyNXM?oc=5" target="_blank" rel="noopener">Distribuição de recursos de big techs será definida por decreto presidencial de Lula, diz governo - Estadão</a><span class="giro-meta">Atos do Planalto &amp; MPs • 21:35</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPbFRDeHVPbzZMTVI2R0VYNERZQkNYYUxsR0Myb2ZCTXhCWC1nYjducXgxX3JwOWd5cEpEX1FUSnZHOE81VmdZZWdNY25RTGJPNlhQRDdXbzQ2RlZBbkRqSEhqR0tlOEhybHNRQ2VjOEhianZhY1dvc25STWJFNWtWSGtwQThtYzU5Zi1NbXhSanB0YlVyRGt6Y0FqRHpfZFNldHhKcnNSSnByTUV4eXZsRGdKa1VxbVFXLTd5azhlVQ?oc=5" target="_blank" rel="noopener">GDF na Sua Porta: mais de 90 lâmpadas de LED iluminam o Parque Urbano da Estrutural - Agência Brasília</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 20:59</span></li>
             <li class="searchable"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYlJLQWVMNXhxUUhmLWpwNWhCN1hHeTEyWUotNjVxZlYtYXJjNEllZENIZ0pFT0szQVZvbUxOSHMzWkc0MkhPQ3g4TVVRUjdueVhnazA2c0VnVC1FRkxIczlDQndiV0l3eGZTRjMwcE9BTVZpSTZSOFJEZUpLc2E1VFV1UWJFb3d6aFZQeGtSU1pwYS03VDd1Sl81Rjh5Y21KTV80ZGUtcnI?oc=5" target="_blank" rel="noopener">STJ desatou nós do Direito Societário, mas ligou alerta de minoritários - Consultor Jurídico</a><span class="giro-meta">STF / STJ / TCU (JOTA &amp; ConJur) • 19:22</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE92UnhmT2d0YkRlbWo5NXZfeC00dHA3bGtwb21sREgwc0xKUF9xel84NzlJdTJiOER0b0k5dXViX3dNNlA2LWF0bGtyNXZFLWdMRUlURDg5YnRPZWUzNmo40gFkQVVfeXFMUDdvSDZwTm9yQ1hUMzVSenYzS1NabXE4UWU3ZUs4N1RUVmoxUUNoemY5Y3lkMUZ2MlkzbFU1b1IzdVRXTEZzUjk1elliZUNUcHlLeGhBdk5CSk1pQTdBOVpOZXBkWA?oc=5" target="_blank" rel="noopener">De onde surgiu teoria de que Lula foi substituído por um clone - BBC</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 19:04</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTjJialpkQ0lpUVJMRWMzMXBPeWthSXBMOEd0c09adl9uaWtmM3FBR1JVREJWaW9wX0ctV0VKeFpERnExVHc0YXZGck1kbXJUQnFXeWNFbVFlSGVQbm5nQ1A4X0FGcEtkNTdycXNrNDVpWkl6aVU5Rkg5ZXJOajFvamItLVlWMXVnYVBB0gGTAUFVX3lxTE9yS3h4aHJlY0psVlFzZklVOW56S2Q4OWY2Z0daSXNXY2dwZm4zXzlKNVg0RG52aTBuWVdEYmFGWmxlcVJWdUczNFF5cU1xRjFVamRpZWZpNzVoc21rX2g0MlpmZWo0YkNXZmNFS2YxOTBmMGlfdktTa0lPbVMwT0FPWHNSUFRETkJ2Q3BtdmNtaldxOA?oc=5" target="_blank" rel="noopener">Governo Lula desmente cortes no Farmácia Popular e no Pé-de-Meia - Partido dos Trabalhadores</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 18:09</span></li>
             <li class="searchable"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPWDNyeTdGdFVyR05rcGxhWmExY3JDMnY1dTdjSllJMm9sTmxDTHl6ZG5UcVRJZHhrMmg5WE1ld2ZyOVR5YlpMaW8zcjNueGFhbl9HQ0xWdm5nVXlrWEZCSDZYNFg5bTA2WURCbjF6ZkdZeWFDUG1EUTB3bFFtdlBaUXl4bjhOMlFmUWZDNVB0c2J5VVprRmd6bkhEVWNoNmM?oc=5" target="_blank" rel="noopener">Relator no STJ propõe exigir tentativa extrajudicial antes de ação de consumo - Consultor Jurídico</a><span class="giro-meta">STF / STJ / TCU (JOTA &amp; ConJur) • 16:45</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQV3pIeDAxWDBhMm04ZFQzSkZfLS02WWZtNnk4eTBtS0FqZU5QTkdXek4xcUVQbUthbXBJOUVxMkV6VE1NVi1TZW1yU2ZzdmtlMTMzb2ZGUnRwRERkbDJiTTYzWU52N21PdmtWZHJBekJhMXBocEhGTTBjTXZIR1hDMlJkQm4wcXF5b3dURGhXTTVSSzJidHRRWTV4SGRheW5zUTVmLTJNWk10ZENRbmNPcFB2RjM0dFd5SVgxU3MwWllsTHl4Y0RRaQ?oc=5" target="_blank" rel="noopener">Representantes de Sergipe desembarcam em Brasília para a final da Olimpíada Nacional de Empreendedorismo - Secretaria de Estado da Educação de Sergipe</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 08:09</span></li>
-            <li class="searchable"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-prioridade-habitacional-para-familias-de-jovens-com-cancer" target="_blank" rel="noopener">Vai à sanção prioridade habitacional para famílias de jovens com câncer</a><span class="giro-meta">Agência Senado</span></li>
-            <li class="searchable"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/mp-do-desenrola-brasil-3-e-modificada-e-volta-a-camara" target="_blank" rel="noopener">MP do Desenrola Brasil 3.0 é modificada e volta à Câmara</a><span class="giro-meta">Agência Senado</span></li>
+            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbHNDazNIUktKMllwSExEMDdQbDIzTi05N0drM1JWVE1ZTHdVYzl2VmZZQWRBU2pQeUxGR1Z0cUN5clVsRjR3SWh0a3RFN2gtbERaREs5dWdkMTZDbGtNZjY1WjlFQjlzN2hZRVBLaGV3Q3lzVmtQa1lEX0lPVnFmcEJlQmVHa1lYLTZhNzFVRmdlblJMTXdHRHRxS1VEMWxZV0w5YlVIQVZSTnJFS3F1WnZ2dW9JZFlPMkEtU3pkZHVldDc0UEliSDlGM2l6MTVsYWpTQmphbnhPcTVTbXJwNWRzS1U?oc=5" target="_blank" rel="noopener">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial.
+
+A MP autoriza a União a destinar até R$ 15 bilhões para comprar dívidas de inadimplentes, com estimativa de alcançar pelo menos R$ 150 bilhões em débitos. Diferente das edições anteriores, o governo poderá adquirir as dívidas direto dos credores e renegociar com os consumidores, com descontos de pelo menos 90% nos leilões.
+
+Entram dívidas abaixo de R$ 10 mil, em atraso entre 720 e 1.645 dias, incluindo empréstimos, comércio e contas de água e luz. MEIs também foram incluídos. O programa vale até 30 de junho de 2028.
+
+O Gás do Povo, que garante recarga gratuita de botijão a cerca de 15 milhões de famílias, fica prorrogado até 19 de novembro de 2031.
+
+Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
+
+#Economia #Desenrola #GásDoPovo #Câmara #G7News - Facebook</a><span class="giro-meta">Atos do Planalto &amp; MPs • 11:05</span></li>
+            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNZlVzSjJLdjdNMklndzZqMzJNUlhyLU1id3FhcjlOX21EdXgxLUlaZVZoWVRTSWRmRFBJRU1McVpiVE1ESnQxSnRRVkxSRTBNY0g3Z24xcXB1cEgzd2k2cGRzYk5tS3RoNE5WQ0lGRUNfUk9ETTVLQmFiZlo2RWhrVU9zZWlrdnFSNExOdld1bXI2ZkJnZ3h4TXR4NFF3MWRxN0I0SDNNNnctT2hXWFRkcW9kOFQ5NXpXLXMzU2pnN3dFaDNYREhKRWUxRE7SAdsBQVVfeXFMT1ZLT0ZSdkVPaWhpX3lZQkR2ajh1aG40Rm5UV1lXbU5RTWxHR3JsSzEwUzNXamFJcFBJMlFpcHNQV1cxWDd3VktEb2tHSjlvUi1vQUFDS0pFcVc0MkxWYnpIMkZoWFlzVmlOcmFCc0JjTkwtMmJqY0tpSzVVajdvVlVPM2ZVWUdXcUVOVk1KdEtwb2Vub3JuaXQ2OWdQTGZrT1A1d0Rvbl9haEhuYTkzOFNXMENaX3NwWTE0T1IzRW9NNnAtcDhKam5fMmV3T0ZhZU54eVZlTXBPcjlZ?oc=5" target="_blank" rel="noopener">Lula 4: veja os ministros já anunciados e os nomes cotados para o novo governo - G1</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 10:26</span></li>
+            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxNM1ViOXlVNkRCMkVJWTNJdVp2c3RLTEp6YktzZ0d6VzZ4NHRMLU12VHNyUTJBSnRLcWFVRW1hYkxmc3J0SGQxTVpQek4yOEhkSkhzZHdlSmdBaGktbHFHV2djRVpTOWRtNFJjMkU1djNhRGtWSHRuQmYyYnR3WVkxZjlRRW9fQkxSMENEYk80eEtEeHBxV1NPcVp2bEdRbmluenpEMFA1UTc3WDBOYUFhWmxIQUVHQjVHcWl1OEpQOW5BT01oS0w0QjJYVWZIQXlCRkItQXJzeVJ5MUU5SEJWNGJLTXZmdGw5a0FPYW91TQ?oc=5" target="_blank" rel="noopener">Lula sanciona lei que institucionaliza a Força Nacional do SUS como política de Estado — Planalto - Governo Federal</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 10:18</span></li>
+            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPdFliOUdqNTlEMmEzREg3Q00xN2RGRWlNdEN5bmk3cmJsNm1jQ0J1bUZqWUFONngyZHdMWkxkU0ZuTXpHeHJmTWVXRVhTUktrUXJFRFNsaGlIYWtqbTctSmtXdngtZW9VZ0N3cXkweDEwUk1WaFZGbFEzbl9WeUdpUzY2WExWVGhwMFN4cUd1cFhIVnk5bkFZMkFlQU1fdEQwSEVuYlpNZjJTbnFQ?oc=5" target="_blank" rel="noopener">Propina para Ibaneis foi transportada em “sacolas amassadas”, diz PF - Poder360</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 10:06</span></li>
+            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ1JyWVlBbmp5b2VmQTl6OWZLM3dZV3VIazAtZUo2aWJyT1dxX2RiRmdid0ozbW9nSG9PX2JRQ2ZlT3ZJcW9KbUVfVU1jZW5PNzJDNk1lOHFXQ2hYRzNGNlpKOXVTN21qVWtOU0pzRWNDeWpKN3M0MFJCUTFyeWw5NWZ1aWtUNFAta2gxSnpaMWhTT1BsUF9Ya0VRZzZPa3BLSENwcUF6MlZLajdxeXkzcGp0V1hYZkNtZ00xYWh2V044WDhUaWstTnMwcV9rUnRIbUxuM3dyZ3o5SjhtUnRzcGxB0gHwAUFVX3lxTE02WXF5MnpqVXFmbnNQa25KS3JoLW95RzBvX2luMjVjejRuU2hKUThVdG5YaFpHTjdKMmRieTJ2WkRTZTVvMHh2XzAyU0JORHVMTzFXUjVrQzQta2R6YmNWcHFCcnpSQU10dDYwcEFsN3ZGZzd5dDRReUdYVzNpZko0TE1RSW42NExsejN1SnUwdHZIRTRVWHUzejE1OTlTaGNlWXpCSWp6THdFeWhpZ1lYT1UxbklZLTA5TVdTdmhscFpFR3Y1dHBfeUxTSlJNMDJQUVlMX2drSEZNMEItbFlWM29ETUxNb3N5TkZDSS1WUA?oc=5" target="_blank" rel="noopener">Senado aprova medida provisória que cria o Desenrola 3.0 - G1</a><span class="giro-meta">Atos do Planalto &amp; MPs • 09:26</span></li>
+            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUjZ1QmhSQkk5ME1ITmxoR0RvdHd2TEthV1o1NmhnXzlJOVItaTlVQ2FqTG5EXzFoeEoxckhQajk2LVEtbXVocjNUZUxIM19EajVGbkJ1dXRoekdpR09SYXNGYlFxV3paUFZMX3FIUTlMcEt0RmVDQ2NkRGJjWW1WQ0RwSlBVXzN5cm5rSUdfNmtzR3ZFcl9ZMkRLUUtsNnRubG5EeHVheTRLbmhwT1BfZ2RXZnAtYTlyOVBlUmx3VkltX0tyc0VxdGVxTEVzRHpBQ282WGV3?oc=5" target="_blank" rel="noopener">Brasília Museu Aberto transforma museu em espaço de arte e luz | Radioagência Nacional - Agência Brasil</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 08:08</span></li>
+            <li class="searchable"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/roberta-acioly-pede-continuidade-de-projetos-em-despedida-do-senado" target="_blank" rel="noopener">Roberta Acioly pede continuidade de projetos em despedida do Senado</a><span class="giro-meta">Agência Senado</span></li>
+            <li class="searchable"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/carlos-viana-faz-balanco-dos-oito-anos-de-mandato-no-senado" target="_blank" rel="noopener">Carlos Viana faz balanço dos oito anos de mandato no Senado</a><span class="giro-meta">Agência Senado</span></li>
           </ul>
         </section>
       </aside>
     </div>
 <!-- CONTEUDO_END -->
   </main>
+
+
+
+  <button class="news-cta" id="newsCta" onclick="abrirNews()">Assine a Newsletter e ajude a manter o site no ar por um valor simbólico de R$ 12 por ano (R$ 1/mês)</button>
+
+  <div class="news-overlay" id="newsOverlay" role="dialog" aria-modal="true" aria-labelledby="newsTitle" onclick="if (event.target === this) fecharNews()">
+    <div class="news-dialog">
+      <button class="news-close" onclick="fecharNews()" aria-label="Fechar">×</button>
+      <div class="news-step" id="newsStep1">
+        <h3 id="newsTitle">Assine a Newsletter — R$ 12,00/ano</h3>
+        <p>Pague com Pix (R$ 1/mês). Depois do pagamento, toque no botão abaixo para liberar o cadastro.</p>
+        <img class="news-qr" src="pix-pregao.png" alt="QR Code Pix da assinatura anual de R$ 12,00">
+        <div class="news-pix-label">Pix Copia e Cola</div>
+        <textarea id="pixCode" class="news-pixcode" rows="3" readonly onclick="this.select()">00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A</textarea>
+        <div class="news-btns">
+          <button class="news-btn" id="btnCopyPix" onclick="copiarPix()">Copiar Pix</button>
+          <button class="news-btn secundary" onclick="irParaCadastro()">Já fiz o pagamento — liberar inscrição</button>
+        </div>
+      </div>
+      <div class="news-step" id="newsStep2" style="display:none">
+        <h3>Cadastro — Assinantes</h3>
+        <p>Preencha seu melhor e-mail para receber a newsletter.</p>
+        <iframe class="news-frame" id="newsFrame" title="Formulário de assinatura — Assinantes Pregão Matinal" src="about:blank" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdlNc0UYvXq7WoKY3d4lU29XGWYWMCbQtP0-pRgxE243u4gEw/viewform?embedded=true" loading="lazy"></iframe>
+        <a class="news-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdlNc0UYvXq7WoKY3d4lU29XGWYWMCbQtP0-pRgxE243u4gEw/viewform" target="_blank" rel="noopener">Não abriu? Abrir o formulário em nova aba</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="rodape">
     <div class="rodape-inner">Despacho Matinal • Edição de 17/12/2026 • 07h30 • Brasília</div>
@@ -605,6 +689,48 @@
       el.style.display = (!q || txt.includes(q)) ? '' : 'none';
     });
   }
+</script>
+
+<script>
+  const PIX_CODE = "00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A";
+  function abrirNews() {
+    document.getElementById('newsOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function fecharNews() {
+    document.getElementById('newsOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function _pixCopiado() {
+    const b = document.getElementById('btnCopyPix');
+    b.textContent = 'Copiado!';
+    setTimeout(() => { b.textContent = 'Copiar Pix'; }, 2200);
+  }
+  function copiarPix() {
+    _copiarFallback();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PIX_CODE).catch(() => {});
+    }
+  }
+  function _copiarFallback() {
+    const ta = document.createElement('textarea');
+    ta.value = PIX_CODE;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); _pixCopiado(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function irParaCadastro() {
+    document.getElementById('newsStep1').style.display = 'none';
+    document.getElementById('newsStep2').style.display = 'block';
+    const f = document.getElementById('newsFrame');
+    if (f.getAttribute('src') === 'about:blank' && f.dataset.src) f.setAttribute('src', f.dataset.src);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fecharNews();
+  });
 </script>
 </body>
 </html>
