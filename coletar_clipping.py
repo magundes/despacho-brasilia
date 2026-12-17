@@ -5,6 +5,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 
@@ -83,6 +84,15 @@ JUNK_TITULO = re.compile(
 )
 
 
+def _norm(s):
+    s = unicodedata.normalize("NFD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def _busca_item(it):
+    return _norm(" ".join([it.get("titulo") or "", it.get("resumo") or "", it.get("fonte") or ""]))
+
+
 def _escapar(s):
     return html.escape(s or "", quote=True)
 
@@ -137,7 +147,7 @@ def _item_html(it):
     resumo = it.get("resumo")
     resumo_html = f'\n              <p class="item-resumo">{_escapar(resumo)}</p>' if resumo else ""
     return (
-        '            <article class="item searchable">\n'
+        f'            <article class="item searchable" data-busca="{_escapar(_busca_item(it))}">\n'
         f'              <div class="item-meta">{meta}</div>\n'
         f'              <h3 class="item-titulo"><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{resumo_html}\n'
         '            </article>'
@@ -161,7 +171,7 @@ def _giro_html(por_eixo):
         if it.get("hora"):
             meta += " • " + _escapar(it["hora"])
         linhas.append(
-            '            <li class="searchable">'
+            f'            <li class="searchable" data-busca="{_escapar(_busca_item(it))}">'
             f'<a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a>'
             f'<span class="giro-meta">{meta}</span></li>'
         )

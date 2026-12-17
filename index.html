@@ -136,6 +136,28 @@
   }
   #busca:focus { border-bottom-color: var(--accent); }
   #busca::placeholder { color: var(--muted); }
+  .busca-wrap { display: inline-flex; align-items: center; gap: 4px; }
+  .busca-limpar {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .busca-limpar:hover { color: var(--text); }
+  .busca-limpar.visivel { display: inline-block; }
+  .busca-vazia {
+    max-width: 1180px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    color: var(--muted);
+    text-align: center;
+  }
 
   /* ── Estrutura ──────────────────────────────────────── */
   .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 44px; }
@@ -317,7 +339,7 @@
       <label class="tab" for="tab-dougdf">DOU &amp; GDF</label>
       <label class="tab" for="tab-bastidores">Bastidores &amp; Divergências</label>
       <span class="tabs-spacer"></span>
-      <input type="search" id="busca" placeholder="Buscar no despacho..." oninput="buscar()">
+      <span class="busca-wrap"><input type="search" id="busca" placeholder="Buscar no despacho..." oninput="buscar()"><button type="button" id="buscaLimpar" class="busca-limpar" onclick="limparBusca()" aria-label="Limpar busca" title="Limpar busca (Esc)">×</button></span>
     </div>
   </nav>
 
@@ -338,59 +360,59 @@
             <span class="secao-count">14</span>
           </div>
           <div class="lista">
-            <article class="item searchable">
+            <article class="item searchable" data-busca="nota a imprensa — planalto - www.gov.br  planalto / presidencia / casa civil">
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>09:51</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPbHpuWEZNZnJENXRfdVozdkZZMF8yWldoeFNvYjQtQTVEMXpvNGF0dmRrTUZoNTJVZmJPcWwzdDNNS1VUM0FfaXU4TXczX3FUNmNaOTVlOHVIeXJMbHFNTlk4Vk1wNE1aZXVsRGVCUWFBd3ZKQW1mODNMOUpfQUJ5NXZxbDUyVTdVV0JsSkFhRE8?oc=5" target="_blank" rel="noopener">Nota à Imprensa — Planalto - www.gov.br</a></h3>
+            </article>
+            <article class="item searchable" data-busca="lula 4: veja os ministros ja anunciados e os nomes cotados para o novo governo - g1  planalto / presidencia / casa civil">
               <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:26</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNZlVzSjJLdjdNMklndzZqMzJNUlhyLU1id3FhcjlOX21EdXgxLUlaZVZoWVRTSWRmRFBJRU1McVpiVE1ESnQxSnRRVkxSRTBNY0g3Z24xcXB1cEgzd2k2cGRzYk5tS3RoNE5WQ0lGRUNfUk9ETTVLQmFiZlo2RWhrVU9zZWlrdnFSNExOdld1bXI2ZkJnZ3h4TXR4NFF3MWRxN0I0SDNNNnctT2hXWFRkcW9kOFQ5NXpXLXMzU2pnN3dFaDNYREhKRWUxRE7SAdsBQVVfeXFMT1ZLT0ZSdkVPaWhpX3lZQkR2ajh1aG40Rm5UV1lXbU5RTWxHR3JsSzEwUzNXamFJcFBJMlFpcHNQV1cxWDd3VktEb2tHSjlvUi1vQUFDS0pFcVc0MkxWYnpIMkZoWFlzVmlOcmFCc0JjTkwtMmJqY0tpSzVVajdvVlVPM2ZVWUdXcUVOVk1KdEtwb2Vub3JuaXQ2OWdQTGZrT1A1d0Rvbl9haEhuYTkzOFNXMENaX3NwWTE0T1IzRW9NNnAtcDhKam5fMmV3T0ZhZU54eVZlTXBPcjlZ?oc=5" target="_blank" rel="noopener">Lula 4: veja os ministros já anunciados e os nomes cotados para o novo governo - G1</a></h3>
             </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:18</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxNM1ViOXlVNkRCMkVJWTNJdVp2c3RLTEp6YktzZ0d6VzZ4NHRMLU12VHNyUTJBSnRLcWFVRW1hYkxmc3J0SGQxTVpQek4yOEhkSkhzZHdlSmdBaGktbHFHV2djRVpTOWRtNFJjMkU1djNhRGtWSHRuQmYyYnR3WVkxZjlRRW9fQkxSMENEYk80eEtEeHBxV1NPcVp2bEdRbmluenpEMFA1UTc3WDBOYUFhWmxIQUVHQjVHcWl1OEpQOW5BT01oS0w0QjJYVWZIQXlCRkItQXJzeVJ5MUU5SEJWNGJLTXZmdGw5a0FPYW91TQ?oc=5" target="_blank" rel="noopener">Lula sanciona lei que institucionaliza a Força Nacional do SUS como política de Estado — Planalto - Governo Federal</a></h3>
+            <article class="item searchable" data-busca="lula entrega medalhas oswaldo cruz e celebra 15 anos da forca nacional do sus - agencia gov  planalto / presidencia / casa civil">
+              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:58</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPandzaVA0ZmpfVGdUVmZSZnV4eVYtVmFhT1pYQ1VZODV6ci0tMGtiM0RNcEdzOVQ5Yk1FRElTdTN1V1ZQbkxmenF1azB6T1AxLVdlZFJkd2llMnhkZ285bTA0cVg3OGdESUVBam9HQ1VIMnZoQjhmcnJpQzl3cEdVTjQxeFBwVEUzZTBleE5MeWM3bFU2QXgtOVdwd3l6dU1Zdno1Ti05OW5KMm5oNE13bGVyeFEwejFwWHVZ?oc=5" target="_blank" rel="noopener">Lula entrega medalhas Oswaldo Cruz e celebra 15 anos da Força Nacional do SUS - Agência Gov</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="lula confirma marcio elias rosa como ministro da defesa - poder360  planalto / presidencia / casa civil">
               <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:46</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQcG5qc3d1T1RzWUstY0VCaVloSDhQTGx2dU5EUlIwTU9pSkhlbXVnMmpmcmZGc1FFTFhrekg3NXRISm10c3NRTXpVME1SMDgycm1wRl8ySlJ1bzk2dkJOcHhMaUlHM1ZEQ2xGYjM4S201N0lxMEFmYWVTUmlIY054RjFpR0NoeWVFVUVVYmN0TDFGcURZQ2RTbjFjZGFubjA?oc=5" target="_blank" rel="noopener">Lula confirma Márcio Elias Rosa como ministro da Defesa - Poder360</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="governo lula ofereceu exilio no brasil a lideres de cuba a quem eua deram ultimato, diz jornal - gazeta do povo  planalto / presidencia / casa civil">
               <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>09:20</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcmE1RkVwaHhHdmZESXg2b0xUR1F5YlM1TXhEU3pYaUJ0MXNUWWhqdW51bGlTWTh4VTItOVB6a2RUTlE2SnNQTDljNTZ1aGtZVF8wVVFoZEYtWG02dTZIZXJ4RWREOS1oTk5GU1hHQmdCamhxcmktZVlYOWtSTUNmR2xTSTY2eDctVnEzNFVITjJpRWlwTW14Y3RjcFA0dUVORndhNUxYdGVUUVpFc0RyQ0lRVC1iLXBu?oc=5" target="_blank" rel="noopener">Governo Lula ofereceu exílio no Brasil a líderes de Cuba a quem EUA deram ultimato, diz jornal - Gazeta do Povo</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="lula confirma marcio elias rosa para o ministerio da defesa a partir de 2027 - brasil de fato  planalto / presidencia / casa civil">
               <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:39</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2owSUk1T2NpVUJ3cmpnVEJZaWQxRnBoR1I4b1JFSmNSY1QyMy1NbmJFeG5FZ2R4QllTc0IzNWd4TEZTaS0zOWRhNGtvdl9XYy1lYUhNV21ubmR4cjNUTVFQdFBkSHR3WFhyNmsxSzdwcVNqN0E0R2YtbHNpTm9LU2J3WGpDLXItdVdhaFlndnpNODg1MGxkUXZBR1ZqbTVOY09DNFFWX1l5QWRrLUlHN0JfZVBnMmNqNGxQaA?oc=5" target="_blank" rel="noopener">Lula confirma Márcio Elias Rosa para o Ministério da Defesa a partir de 2027 - Brasil de Fato</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="relacoes institucionais da cna apresenta balanco de 2026 e agenda para 2027 - portal cna brasil  planalto / presidencia / casa civil">
               <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>11:16</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ1lianpETnlCdGtHVkwyVVc5b01iRHcta09OZENhQ2Uxa2V3SVNQU2ptYzZKSHVaNmJMYy03VG05SkhCV1NKLWFFNHZadUN5aE52ekZPdnJaTGFabTNBb1Y0dHd5S1pNT252VG1zY3BJdy1KNnJoc3RUaXJPcDhiVTZ0cUhEOHp2bFBZVFlRYk53aEI2U0thZVFUOGNDY0Nnd0RuWnBOY2NMTEJHZlE?oc=5" target="_blank" rel="noopener">Relações Institucionais da CNA apresenta balanço de 2026 e agenda para 2027 - Portal CNA Brasil</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="lula confirma marcio elias rosa para o comando do ministerio da defesa - cnn brasil  planalto / presidencia / casa civil">
               <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:00</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOVTVITFplRVBqYnZDUXMyVnhUNnY0Q3VyTWZSU0cwZzhkemdybG9GU1hNSkVaendma0x2Zmx6OTBmVVE4VkthZ1AtZnR5UTN2NFNrdFI5Q0l2T0tELTNzRTRCUHF2UVJlY2tyNW80RFZGdGc5YWN1eFQtRkFBSkFjdURUV00zTnMxd2pMdTU3Y0x1QnJPYk91ZGc3VFRSbnZKQTlEOWVNZWlQR1kwcXc?oc=5" target="_blank" rel="noopener">Lula confirma Márcio Elias Rosa para o comando do Ministério da Defesa - CNN Brasil</a></h3>
             </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Planalto / Presidência / Casa Civil</span><span>10:19</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQRFFfTFpfd3UwcEZtN0JQeEZzNmRUSnJCVE9IQl9Qa1E2MEZUa3lOWWczVjVmVXBIdXRrLVFaX01RYTg0OHMwQjlyZ0FLYnViTEhqRzhoemt0UWRBVHZDYmF6bXRtdHRaOGI4N0tyY0c3eGl3RFlmVGtHQmxTUTdJaDlVcVVMakcxbFBaLVR0N1ZsODFaMnlYUGROd2V0WmVjbXRrczRyczF6RktQczhQbUhaTdIBuAFBVV95cUxPSzRaX2d1R0JGUWRnVkFUS3NxVTlfWWVEN2FCc2swUFBGSnhSZnRYWnVTajJxcFFrUGVzSlBKNi1CN2lEbDJ2dDVIOUN4N1I0ZHJ2V21NSGV3dU15T3lNVXZ5M04tYlVpSnFRUEhnZ0l3Tk5zZ1lKUFdPX2xPaXVuTkVXakFFYjJ2WE5LY19sZUlOQVZCYzh1V0VFcDRjamZrZUJkS2ZBeGtVNHl0cGFpa2R4Ui1YT2Zx?oc=5" target="_blank" rel="noopener">Márcio Elias Rosa aceita convite de Lula e será o próximo ministro da Defesa - Estadão</a></h3>
-            </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="ao vivo: tse analisa candidatura de deltan dallagnol ao senado - poder360  poder360 / cnn / g1 politica">
               <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>09:20</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPQ1RaUzBDTERkdXplMjNHbVNTU1dMbTdNRU01bUg4UWgybWg0enk2WFV4TXNpTnNTQXFJREF2dUhtOFNwV1R6RFJNS3ZSa0huSkpfRlZpY3JobWl5bGxvMlpKOHhhMGtncHEzOTd6RlE5YnVlTGQ0REJhZVptY0RkZGN0bC1QUHBselNkWnFiVVM3bDdSc1BRWU1jUDhPaWMtdExaeU4wRQ?oc=5" target="_blank" rel="noopener">Ao vivo: TSE analisa candidatura de Deltan Dallagnol ao Senado - Poder360</a></h3>
             </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>10:51</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOZldrMGhuc25KM2pWUjBLTHlQRmJ1Q0VRempMLUlwbHZna2xDMkJERXFrbUNMMXhVM0x1bXlqNVJzdFYyQWt3bmp6eGpMR21pVzFIdHNtT0h3bklHZk1pYnRObDlJbjhJZk5rY0tMYUdyOTJnWlRoTjFOVFI5NWZEeUlNYU40R0JpUG9LWUJ1U18xMW1OY3YxWVc3aXRHd1FKanZv?oc=5" target="_blank" rel="noopener">Dino devolve a Fachin processo sobre Moraes no caso Master - Poder360</a></h3>
+            <article class="item searchable" data-busca="argentina muda regras eleitorais a menos de 1 ano do pleito - poder360  poder360 / cnn / g1 politica">
+              <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>09:18</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOdjlvdWNORzdVTDk0Q3lxX3Z3Qk1OVTZZZUNBOGNyay1LYkE3OTBjb1cxMDBLUHd6bDF2Vks5Zm1xb1lrYmNWX1pfTUJUQlhJS3g3VkRvY21pb3ZOZTB1WU80WktmYkdwZXplaW5FckEza2pMVGVKdUpJSGlHNk8yTFZRdzNkS3pBNE50Z3hSY01IS2w3bEFUREdrdXFUdk1QbU5qMGYtVTk2NzBK?oc=5" target="_blank" rel="noopener">Argentina muda regras eleitorais a menos de 1 ano do pleito - Poder360</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="flavio dino abre caminho para cassar chapa de senador do maranhao - poder360  poder360 / cnn / g1 politica">
               <div class="item-meta"><span class="tag">Poder360 / CNN / G1 Política</span><span>10:18</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPS3lDbmk2YTRPVDE0UnQ5UnVEN2FYcXo5S2pYa2hFWE5nVWdWYkV5Y3pkSzRSVXhOek5xam1mVUswemtiSkRTN2hBWTBnV3dZTmtHcm9mYW5FcE0wZDh1QTJKdnFpXzZqN3V5eEYybkE3WW1EU0haUzhBaTJ5Y1dQUi1iVlFhaXdjQllOXzhDWVJUa1p0UWdBY2ZXTlRCdWRmcXdPdEt0cHYzVnRr?oc=5" target="_blank" rel="noopener">Flávio Dino abre caminho para cassar chapa de senador do Maranhão - Poder360</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="ministerio da fazenda participa do forum norte de economia circular e debate financiamento da transformacao ecologica na amazonia - governo federal  ministerios &amp; pastas federais">
               <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>10:35</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinwJBVV95cUxNVEo2UWZhUlcxYW1rQ0E1NENkQ3J1NDk0RVdzTTZqeHdUQUlpVmJteXg2NTN2dEE2dThqTVlWcERkWUdSY3JINkZ1TlV0TWFSN2E2ZzE4aFRSZFIwMjg3eGstc0dTYk5jV05Ua29KUTNGTGJYajFVZEwwci00MDFlaXFFYWtZVXRsZWpiVExPWTVRWjFFbXhueGZjdzNNQ2tFUHk2ekVxOEVLZ3owRktHcUo3X0J1VjFUTS1lWGhCQ3RHbXVmTGgyeVFfek1NR09UYjdWXzUtM2VNc3h1NVdBN1ZFallUSEk4TDE1dlEzQTVCSXU3a3BFOXVFTXQyb3JQeGNWN2llYURySjB5ZVFvVlJjVGdFUEVNS1BxaHItQQ?oc=5" target="_blank" rel="noopener">Ministério da Fazenda participa do Fórum Norte de Economia Circular e debate financiamento da transformação ecológica na Amazônia - Governo Federal</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="ministerio da saude firma acordo para desenvolver receituario acessivel a usuarios do sus - governo federal  ministerios &amp; pastas federais">
               <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>17:32</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxQNU1iM1M0NW5NS3JBZE1rck1fWG5pUm5iMmNOdjhKWHBRUGVrOW50T2lXNk1DSmhKNDVkNUc0RndZTmJFckQ1TFZFOE52dnRCN3ZJLVZoVFI5UTRRRTBKeTRDb3ROTlVFYW8tb3RrTEJ5NkJYR0NTcWlXV2kwbWhJYkQ1MXU1QWsyNXl4b0l3SFphZEhVeExFeXRqNjRSM0hIWk1UcndkUmRNbVR4dzFMMkxlaWZDU3pSQlp0VDZvMUdjMjRDODFkdC1yUHczTFFXVXBtRmNRck1kejRmM3NsM2JjUWJ0Z0pqMktTcEdiZkp3WkdBNUE0aXFB?oc=5" target="_blank" rel="noopener">Ministério da Saúde firma acordo para desenvolver receituário acessível a usuários do SUS - Governo Federal</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="ministerio da saude inaugura polo base para reforcar assistencia a indigenas na bahia - governo federal  ministerios &amp; pastas federais">
               <div class="item-meta"><span class="tag">Ministérios &amp; Pastas Federais</span><span>15:58</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNYlluOTc5ZXYtVFJjSDBWYTk1WHdGNEZoSllCN0JqS3plSncySndxSXZHYkc1N2xTdnV4d0FCTXpFWklmenFnN1hiZHBKd0wzTDM1Yzl4ZU55cnRqdmlHaVFzUFBUV0dTTTdFWGtFaGc1enZVcmphbWhlWkN3bGllQWJNOVd0OW5NZDhoa1V3NDlENnVNZnllVFRZc0R6alJDWnNpSWFscTYxV0VRQVQ5MktPbUxFZ1NVb1dWdHMxTmVmYUo2N3pwRXNZY3pEUjVYWGE5NER4eDRlei13YThDSDdB?oc=5" target="_blank" rel="noopener">Ministério da Saúde inaugura Polo Base para reforçar assistência a indígenas na Bahia - Governo Federal</a></h3>
             </article>
@@ -402,37 +424,37 @@
             <span class="secao-count">7</span>
           </div>
           <div class="lista">
-            <article class="item searchable">
+            <article class="item searchable" data-busca="roberta acioly pede continuidade de projetos em despedida do senado a senadora roberta acioly (republicanos-rr), em pronunciamento no plenario nesta quarta-feira (16), fez um balanco de seus nove meses de mandato e ressaltou a apresentacao de propostas voltadas a saude publica, a protecao das mulheres e aos direitos das pessoas com autismo. a par agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/roberta-acioly-pede-continuidade-de-projetos-em-despedida-do-senado" target="_blank" rel="noopener">Roberta Acioly pede continuidade de projetos em despedida do Senado</a></h3>
               <p class="item-resumo">A senadora Roberta Acioly (Republicanos-RR), em pronunciamento no Plenário nesta quarta-feira (16), fez um balanço de seus nove meses de mandato e ressaltou a apresentação de propostas voltadas à saúde pública, à proteção das mulheres e aos direitos das pessoas com autismo. A par</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="carlos viana faz balanco dos oito anos de mandato no senado ao se despedir do senado, nesta quarta-feira (16), o senador carlos viana (psd-mg) destacou os oito anos de atuacao parlamentar e defendeu o dialogo e o respeito entre diferentes posicoes politicas. em discurso no plenario, ele agradeceu aos eleitores mineiros e aos colegas e afi agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/carlos-viana-faz-balanco-dos-oito-anos-de-mandato-no-senado" target="_blank" rel="noopener">Carlos Viana faz balanço dos oito anos de mandato no Senado</a></h3>
               <p class="item-resumo">Ao se despedir do Senado, nesta quarta-feira (16), o senador Carlos Viana (PSD-MG) destacou os oito anos de atuação parlamentar e defendeu o diálogo e o respeito entre diferentes posições políticas. Em discurso no Plenário, ele agradeceu aos eleitores mineiros e aos colegas e afi</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="dra. eudocia encerra mandato com balanco de oito leis aprovadas em pronunciamento no plenario na quarta-feira (16), a senadora dra. eudocia (psdb-al) fez um balanco de um ano e dez meses de mandato no senado. nesse periodo, apresentou 70 proposicoes legislativas, das quais oito se transformaram em leis. a parlamentar destacou iniciativas volt agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/dra-eudocia-encerra-mandato-com-balanco-de-oito-leis-aprovadas" target="_blank" rel="noopener">Dra. Eudócia encerra mandato com balanço de oito leis aprovadas</a></h3>
               <p class="item-resumo">Em pronunciamento no Plenário na quarta-feira (16), a senadora Dra. Eudócia (PSDB-AL) fez um balanço de um ano e dez meses de mandato no Senado. Nesse período, apresentou 70 proposições legislativas, das quais oito se transformaram em leis. A parlamentar destacou iniciativas volt</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="reducao da conta de luz na amazonia legal avanca no senado a comissao de servicos de infraestrutura (ci) aprovou, nesta quarta-feira (16), um projeto que destina parte dos recursos pagos pela eletrobras a reducao das contas de luz em estados da amazonia legal. pelo texto, poderao ser beneficiados consumidores de estados que tenham mais d agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/reducao-da-conta-de-luz-na-amazonia-legal-avanca-no-senado" target="_blank" rel="noopener">Redução da conta de luz na Amazônia Legal avança no Senado</a></h3>
               <p class="item-resumo">A Comissão de Serviços de Infraestrutura (CI) aprovou, nesta quarta-feira (16), um projeto que destina parte dos recursos pagos pela Eletrobras à redução das contas de luz em estados da Amazônia Legal. Pelo texto, poderão ser beneficiados consumidores de estados que tenham mais d</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="plenario aprova politica nacional de bioeconomia o plenario do senado aprovou na quarta-feira (16) projeto de lei complementar que institui a politica nacional de bioeconomia. a politica busca estimular o desenvolvimento economico a partir do uso sustentavel da biodiversidade, unindo inovacao tecnologica aos conhecimentos tradi agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/plenario-aprova-politica-nacional-de-bioeconomia" target="_blank" rel="noopener">Plenário aprova Política Nacional de Bioeconomia</a></h3>
               <p class="item-resumo">O Plenário do Senado aprovou na quarta-feira (16) projeto de lei complementar que institui a Política Nacional de Bioeconomia. A política busca estimular o desenvolvimento econômico a partir do uso sustentável da biodiversidade, unindo inovação tecnológica aos conhecimentos tradi</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="tereza cristina exalta o legado politico de esperidiao amin em pronunciamento no plenario na quarta-feira (16), a senadora tereza cristina (pp-ms) ressaltou a trajetoria politica de esperidiao amin (pp-sc). ao homenagear o parlamentar, que se despede do senado, ela reconheceu sua experiencia e sua contribuicao a vida publica brasileira. — agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/tereza-cristina-exalta-o-legado-politico-de-esperidiao-amin" target="_blank" rel="noopener">Tereza Cristina exalta o legado político de Esperidião Amin</a></h3>
               <p class="item-resumo">Em pronunciamento no Plenário na quarta-feira (16), a senadora Tereza Cristina (PP-MS) ressaltou a trajetória política de Esperidião Amin (PP-SC). Ao homenagear o parlamentar, que se despede do Senado, ela reconheceu sua experiência e sua contribuição à vida pública brasileira. —</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="vai a sancao prioridade habitacional para familias de jovens com cancer o senado federal enviou a sancao presidencial o projeto que concede prioridade no programa minha casa, minha vida a familias com criancas ou adolescentes diagnosticados com cancer. o pl 5621/2023 busca enfrentar os danos que a habitacao inadequada pode causar aos jovens em tratam agencia senado">
               <div class="item-meta"><span class="tag">Agência Senado</span></div>
               <h3 class="item-titulo"><a href="https://www12.senado.leg.br/noticias/audios/2026/12/vai-a-sancao-prioridade-habitacional-para-familias-de-jovens-com-cancer" target="_blank" rel="noopener">Vai à sanção prioridade habitacional para famílias de jovens com câncer</a></h3>
               <p class="item-resumo">O Senado Federal enviou à sanção presidencial o projeto que concede prioridade no programa Minha Casa, Minha Vida a famílias com crianças ou adolescentes diagnosticados com câncer. O PL 5621/2023 busca enfrentar os danos que a habitação inadequada pode causar aos jovens em tratam</p>
@@ -445,47 +467,47 @@
             <span class="secao-count">11</span>
           </div>
           <div class="lista">
-            <article class="item searchable">
+            <article class="item searchable" data-busca="relator no stj propoe exigir tentativa extrajudicial antes de acao de consumo - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>16:45</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPWDNyeTdGdFVyR05rcGxhWmExY3JDMnY1dTdjSllJMm9sTmxDTHl6ZG5UcVRJZHhrMmg5WE1ld2ZyOVR5YlpMaW8zcjNueGFhbl9HQ0xWdm5nVXlrWEZCSDZYNFg5bTA2WURCbjF6ZkdZeWFDUG1EUTB3bFFtdlBaUXl4bjhOMlFmUWZDNVB0c2J5VVprRmd6bkhEVWNoNmM?oc=5" target="_blank" rel="noopener">Relator no STJ propõe exigir tentativa extrajudicial antes de ação de consumo - Consultor Jurídico</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="stj desatou nos do direito societario, mas ligou alerta de minoritarios - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>19:22</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYlJLQWVMNXhxUUhmLWpwNWhCN1hHeTEyWUotNjVxZlYtYXJjNEllZENIZ0pFT0szQVZvbUxOSHMzWkc0MkhPQ3g4TVVRUjdueVhnazA2c0VnVC1FRkxIczlDQndiV0l3eGZTRjMwcE9BTVZpSTZSOFJEZUpLc2E1VFV1UWJFb3d6aFZQeGtSU1pwYS03VDd1Sl81Rjh5Y21KTV80ZGUtcnI?oc=5" target="_blank" rel="noopener">STJ desatou nós do Direito Societário, mas ligou alerta de minoritários - Consultor Jurídico</a></h3>
             </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>19:56</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWFgxZW41RFc1WDVpbkFmOUtBWHZDdGkyMDg4bWItdllncXA0WXppbTBqbDZObnRhQlFUR1N0V1ZNRVZWYk5WdEg4M0VyZ1YzdExybERTT3dZdHNJN2JsZ01XRU5UWmJxbnBRa0RvU3hQcEI0RGVFeGtfRldtWmZkT1ljM2xuRkdBblFpdWF2UFFLSEs3bWJMbFRuNXFxamFqYzVqX29yM3QtRzQ?oc=5" target="_blank" rel="noopener">STJ julga se condenação por associação ao tráfico afasta redutor de pena - Consultor Jurídico</a></h3>
+            <article class="item searchable" data-busca="stf ao vivo – exigencias para esterilizacao voluntaria – 17/12/2026 - jota info  stf / stj / tcu (jota &amp; conjur)">
+              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>11:46</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOb3NvbTVWX2ItMkY3bHI3TWNaZjZXOXFWdU14bHk0M0hKZ241NDlpMjVvQ2c4WEQzUVk5LThWRW0zZy1SajIzalZlamVsRzZpWE82azNKNGc2MEEtbDNDby0xZXpla3liWnFVdGQzN01pbWRtUnpNNkpwZGxHazY0TDBaeXZTdnEwREx3d09kUlJPbmc4RmgxRjlnTUhFMTZWX092Mmx3?oc=5" target="_blank" rel="noopener">STF AO VIVO – Exigências para esterilização voluntária – 17/12/2026 - JOTA Info</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="stj analisa se inss deve pagar auxilio por acidente de criminoso - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>20:57</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOMi14RVdhSG9xSnREd3c0SG9VWmJDYWYzQXBaR3pJVUNFcVFWRHJUWVNsd2J5VUlpcVluVDZlUldWeGtROXZPR01kWTNZelJzX1I4X3VWOXhTTEd3MmNsMHJlaEtVVkRpcTZ3TjdlY3otZml0UHNKZjY5WWpPdDM5M2JRbVpMM2p2T1VyZVRmRXJyY2F1NlBKYnFYT1REQ1NMUFgw?oc=5" target="_blank" rel="noopener">STJ analisa se INSS deve pagar auxílio por acidente de criminoso - Consultor Jurídico</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="stf julga decisao que negou adiamento da reforma tributaria - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>10:13</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ2RpQTFiZFlRSGYxbkM0RWZmcUlEM3FTQWMyTlRyLXBydC10bFpjU1psSkc3S3pwZElBa25lRGNqUW1OWGFCejMwdnh0ek85ZzBMQWUtaEt0cTV2dE1nVXlrdWxLd0Z6WWlVUDI5Uk5aTFVELTRsT1NwUFdlRG1yNGJqT2Zxal9DMUczTGNJUnVDUkREc0hLQUFnV01yVk8zRUJQY1QzSWhaSWJlVFkzd2p5NW9ZektBSHh6eHVEVUFkQQ?oc=5" target="_blank" rel="noopener">STF julga decisão que negou adiamento da reforma tributária - Consultor Jurídico</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="stj julga se condenacao por associacao ao trafico afasta redutor de pena - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
+              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>19:56</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWFgxZW41RFc1WDVpbkFmOUtBWHZDdGkyMDg4bWItdllncXA0WXppbTBqbDZObnRhQlFUR1N0V1ZNRVZWYk5WdEg4M0VyZ1YzdExybERTT3dZdHNJN2JsZ01XRU5UWmJxbnBRa0RvU3hQcEI0RGVFeGtfRldtWmZkT1ljM2xuRkdBblFpdWF2UFFLSEs3bWJMbFRuNXFxamFqYzVqX29yM3QtRzQ?oc=5" target="_blank" rel="noopener">STJ julga se condenação por associação ao tráfico afasta redutor de pena - Consultor Jurídico</a></h3>
+            </article>
+            <article class="item searchable" data-busca="stf vai reiniciar julgamento sobre marco temporal em plenario presencial - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
+              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>11:35</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2MtZzU3aWVzSWtjQXlyLUtuZ2lIRF9LWWM1Q3dmWWYtdDlEQUtYYnNzN0RFWmtoYUpVdlpMclVHc29SZW5qN0VkZ1U5THJrT3UyaU00TlpCZllCRDFiTXJOaUhuRXFYLUVxcFRrdTNTalZFbG1sOEVWbTNEQlZjanRZbFVoWnI2SUw5MGZjRlpET3ZtdGZ5Zkl0VURXUE83cTdVb3hMa2xENU0?oc=5" target="_blank" rel="noopener">STF vai reiniciar julgamento sobre marco temporal em plenário presencial - Consultor Jurídico</a></h3>
+            </article>
+            <article class="item searchable" data-busca="quem autorizou o stf a julgar a perda do cargo de todos os juizes? - consultor juridico  stf / stj / tcu (jota &amp; conjur)">
               <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>13:20</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOTUUycmxWM0FYQkdpNHNOYmp1OVpMYmxrMmxBWU5DcnJRZV9YNW5VTGJVYTFLeGFDbU5zc25sMFVvV3FPR3hjOUhpM3JVT3pZMHVSNnAyX0IzV3ZJVkxmaWExdFpKWUUycGtFU1N0ZXVSOFRWU1ZVLVFvSjdMSkF2ZUV3dk9RbGx1WDN4NE5fRVRyc29ldGNTRjQyeXM0eXFRQXc?oc=5" target="_blank" rel="noopener">Quem autorizou o STF a julgar a perda do cargo de todos os juízes? - Consultor Jurídico</a></h3>
             </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>11:18</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOYlZvdFRDcHRVSUp4M0wwdVBsR0prOXhLQldITnpGVEZNR1pBV2RlUVNZbkt1OHdWVEdCNlFFLUJCeGVodE05ZXRRQkdIXzViN01ZSWdNZG5aOWg3NzhTTWVMdEI4YlYyOFQxejI3eUV0VFJ0TEcyMXFMeThERE0wbks0RFVIdEdNOXltNHQtZ0U5cHo5QWpDRzNEYVI?oc=5" target="_blank" rel="noopener">Custas judiciais encarecem: STJ ainda é o Tribunal da Cidadania? - Consultor Jurídico</a></h3>
-            </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">STF / STJ / TCU (JOTA &amp; ConJur)</span><span>18:55</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNMXJOd2Rxenh6bWFnNHBOX2NoZVh6SGJ1d0drVlFEMDYzRW9DVkNkenhXbWg1ek5EMEZTTU5ndDdGa1FlYmdfeEFBcjlVUTVlZ0JjUWdJWXZDekNuSVFyS0phRFYtZVZBYVVoUGZHMFNnaXljcUxwZFk0MWtfRVAwbGtmWXlqVDRTbXFXbmV4bVNGUXg3SGUxeFV1MmdrVzl0Q1htZWJkRjlxVUJXaWhNYg?oc=5" target="_blank" rel="noopener">STF suspende julgamento sobre cigarros com aditivos para tentativa de acordo - Consultor Jurídico</a></h3>
-            </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="pgr tem 15 dias para dar parecer sobre julgamento de ministros do stf - agencia brasil  supremo na imprensa">
               <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>11:13</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQWS1fX29fb0NsRjN6Q2RsYjF3cWRkb25ma3lRc2lQdnF4Vk9MWmVKSjRXdGlRdEdwNWFCU3gweUd2V19Vd3BSMDBXZm16VWdTSWFSQTR6QmFwcEVKQi10N0RWMk9RQ1UyLVBvWUgyMV9YcF9qaHdDaU9BSC1BMXpuNVplek05aTFkdl94SjJsWFNOb2Q4VktPUFhFSFY4NTQ0YmFTQ1VLLUcwRUVPM1FLQmdqVG94QnBTMGdjekpMWlE2Q19p?oc=5" target="_blank" rel="noopener">PGR tem 15 dias para dar parecer sobre julgamento de ministros do STF - Agência Brasil</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="stf suspende julgamento sobre cigarros com aditivos para tentativa de conciliacao - stf  supremo na imprensa">
               <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>18:53</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcWc0U3I3Tlg3UWpIVFNYc01aR3N4SURxOFpwTXAtSUp0TzBPX1NWQ1hCem9yM1d0MFBOeVRSd2dDRzFpazlBS0c0QWlfYWJDZkZYUUxxcDJIRFRjc2d3c0JIQkZBX01CdXhLczdlbnlZZFhtSFMyTHdCRWJsOGhnSk9UWVFib2xrQUFPbW9PcmI3c1h3bF85NzF1U0NNQmotelhfaUk3X0JaR2lFTTZWNGlaNWl1cVZaU3RxTWgzNnRmZw?oc=5" target="_blank" rel="noopener">STF suspende julgamento sobre cigarros com aditivos para tentativa de conciliação - STF</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="stf conclui julgamento sobre escala 5×2 com flexibilizacao de regra - sistema fenacon  supremo na imprensa">
               <div class="item-meta"><span class="tag">Supremo na Imprensa</span><span>01:22</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNLTJiUnpvQURFSWttOGh1TzNEWDYzODhiNUhzMmgtZ1NWVHptcGFhSmFjV3VzbDFFMkE1Y0x2bzJseU1rYk9ac3RXdElsZndiazl2X21BVGc0Mk54SE5wVDRZMEJSWS10RWtkQ0plN1Z2UVpaNDNMZFVKQWw5Y2dhZzd4UDNsZVFIQVh2b0YzWXpRRkVlMDRBWk1mSUNTNm1HUkE?oc=5" target="_blank" rel="noopener">STF conclui julgamento sobre escala 5×2 com flexibilização de regra - Sistema FENACON</a></h3>
             </article>
@@ -497,11 +519,21 @@
             <span class="secao-count">14</span>
           </div>
           <div class="lista">
-            <article class="item searchable">
+            <article class="item searchable" data-busca="senado aprova medida provisoria que cria o desenrola 3.0 - g1  atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>09:26</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ1JyWVlBbmp5b2VmQTl6OWZLM3dZV3VIazAtZUo2aWJyT1dxX2RiRmdid0ozbW9nSG9PX2JRQ2ZlT3ZJcW9KbUVfVU1jZW5PNzJDNk1lOHFXQ2hYRzNGNlpKOXVTN21qVWtOU0pzRWNDeWpKN3M0MFJCUTFyeWw5NWZ1aWtUNFAta2gxSnpaMWhTT1BsUF9Ya0VRZzZPa3BLSENwcUF6MlZLajdxeXkzcGp0V1hYZkNtZ00xYWh2V044WDhUaWstTnMwcV9rUnRIbUxuM3dyZ3o5SjhtUnRzcGxB0gHwAUFVX3lxTE02WXF5MnpqVXFmbnNQa25KS3JoLW95RzBvX2luMjVjejRuU2hKUThVdG5YaFpHTjdKMmRieTJ2WkRTZTVvMHh2XzAyU0JORHVMTzFXUjVrQzQta2R6YmNWcHFCcnpSQU10dDYwcEFsN3ZGZzd5dDRReUdYVzNpZko0TE1RSW42NExsejN1SnUwdHZIRTRVWHUzejE1OTlTaGNlWXpCSWp6THdFeWhpZ1lYT1UxbklZLTA5TVdTdmhscFpFR3Y1dHBfeUxTSlJNMDJQUVlMX2drSEZNMEItbFlWM29ETUxNb3N5TkZDSS1WUA?oc=5" target="_blank" rel="noopener">Senado aprova medida provisória que cria o Desenrola 3.0 - G1</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="economia | na madrugada desta quinta-feira (17), a camara aprovou a medida provisoria que cria o desenrola brasil 3.0 e prorroga por cinco anos o gas do povo. o texto segue para sancao presidencial.
+
+a mp autoriza a uniao a destinar ate r$ 15 bilhoes para comprar dividas de inadimplentes, com estimativa de alcancar pelo menos r$ 150 bilhoes em debitos. diferente das edicoes anteriores, o governo podera adquirir as dividas direto dos credores e renegociar com os consumidores, com descontos de pelo menos 90% nos leiloes.
+
+entram dividas abaixo de r$ 10 mil, em atraso entre 720 e 1.645 dias, incluindo emprestimos, comercio e contas de agua e luz. meis tambem foram incluidos. o programa vale ate 30 de junho de 2028.
+
+o gas do povo, que garante recarga gratuita de botijao a cerca de 15 milhoes de familias, fica prorrogado ate 19 de novembro de 2031.
+
+fonte: metropoles, 17/12/2026. foto: kebec nogueira/metropoles.
+
+#economia #desenrola #gasdopovo #camara #g7news - facebook economia | na madrugada desta quinta-feira (17), a camara aprovou a medida provisoria que cria o desenrola brasil 3.0 e prorroga por cinco anos o gas do povo. o texto segue para sancao presidencial. a mp autoriza a uniao a destinar ate r$ 15 bilhoes para comprar dividas de inadim atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>11:05</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbHNDazNIUktKMllwSExEMDdQbDIzTi05N0drM1JWVE1ZTHdVYzl2VmZZQWRBU2pQeUxGR1Z0cUN5clVsRjR3SWh0a3RFN2gtbERaREs5dWdkMTZDbGtNZjY1WjlFQjlzN2hZRVBLaGV3Q3lzVmtQa1lEX0lPVnFmcEJlQmVHa1lYLTZhNzFVRmdlblJMTXdHRHRxS1VEMWxZV0w5YlVIQVZSTnJFS3F1WnZ2dW9JZFlPMkEtU3pkZHVldDc0UEliSDlGM2l6MTVsYWpTQmphbnhPcTVTbXJwNWRzS1U?oc=5" target="_blank" rel="noopener">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial.
 
@@ -516,51 +548,51 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
 #Economia #Desenrola #GásDoPovo #Câmara #G7News - Facebook</a></h3>
               <p class="item-resumo">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial. A MP autoriza a União a destinar até R$ 15 bilhões para comprar dívidas de inadim</p>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="senado muda medida provisoria do desenrola 3.0 e texto retorna a camara - cnn brasil  atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>21:55</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQVHhUYVRtMFR2YU16SHNWcDMzeVFzLXVSY0ttRUdSS3hlY18zZGpDcTkwLW9WNjJ2X3V4eGJ1eTJHS1hjQ19ZWkR2VGpySEtUTndBay1lZVh4ZkZxNWpOdzgzc3lELWkzdWdmQ3FVUHlLWEppanhla1I2NFl4bkJMVVl3NWlHZUYyNHEtdjJXM3hHMFJLQ2FFMy1ud0N2djNXcFYwUkJYbjVjUGRNaVBn?oc=5" target="_blank" rel="noopener">Senado muda medida provisória do Desenrola 3.0 e texto retorna à Câmara - CNN Brasil</a></h3>
             </article>
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>21:35</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMTFJNnhkZVotTVQ2eFRiNGxvVmdUYnB6bWdpeFk0ZExUQjFMYUlKV1VtZ1JfWmpjcEtMaHJkajloUmdWTm9idnJkREhYS3FBaEVxeUNSR3JGbWFidzBIV0VWU0NEVURBUDk2bmpVaHl2cUFOU3puWXN0Z1Z2b3BPR0o4QS11OE1OVlpoS21CY19ua0twZjEtSE9VOHlRZ0tRNFZ3WERIN2lic3IzM0syNXpPaFhVNGlyZ2d3SENzZVltRzd1bFpSYXNCbVQxRTFKUzJtUlVyNXM?oc=5" target="_blank" rel="noopener">Distribuição de recursos de big techs será definida por decreto presidencial de Lula, diz governo - Estadão</a></h3>
-            </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="imposto de 12% sobre exportacao de petroleo e estendido por 60 dias - agencia brasil  atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>20:47</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTTF4Y0tURzBSTzI4anFJQXJaNnhCWE9oVG5iOUExMjBkdUtfQjRSMUdGNzF1WVZVM3M5azdwWXpiLXZYTFRGaTQzRUxLYnB1bTg1bmJyd3B5TmpXTDlZX0RuREgyenhySDNxRlROQllVNHJUa0laUGxhcXg5cG1CZmxVZTk4YlI3dzk2b0FRcUFfbGc2MjlHVFg1RjJ2c19yMzZlWGtHU1RodDlGdXRuRUlEMHY5RXotOGpud3Rla0hiQQ?oc=5" target="_blank" rel="noopener">Imposto de 12% sobre exportação de petróleo é estendido por 60 dias - Agência Brasil</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="distribuicao de recursos de big techs sera definida por decreto presidencial de lula, diz governo - estadao  atos do planalto &amp; mps">
+              <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>21:35</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMTFJNnhkZVotTVQ2eFRiNGxvVmdUYnB6bWdpeFk0ZExUQjFMYUlKV1VtZ1JfWmpjcEtMaHJkajloUmdWTm9idnJkREhYS3FBaEVxeUNSR3JGbWFidzBIV0VWU0NEVURBUDk2bmpVaHl2cUFOU3puWXN0Z1Z2b3BPR0o4QS11OE1OVlpoS21CY19ua0twZjEtSE9VOHlRZ0tRNFZ3WERIN2lic3IzM0syNXpPaFhVNGlyZ2d3SENzZVltRzd1bFpSYXNCbVQxRTFKUzJtUlVyNXM?oc=5" target="_blank" rel="noopener">Distribuição de recursos de big techs será definida por decreto presidencial de Lula, diz governo - Estadão</a></h3>
+            </article>
+            <article class="item searchable" data-busca="camara dos deputados aprova medida provisoria do desenrola 3.0 para renegociacao - conexaoes.com.br  atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>01:57</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWEZiRXd5eFFFNFZ2RExQYWZZeWhDY1JWeVVWUjFzZ18yN0tGQklUc0p4WllrdFpzZ2tZbkhHUUxEeGVNekRiQzdkOUF5S1ZIWEVEZVBxVnRXbi1iNVFodkswb0JtMkNOeXY3RlFRRGI2d3lOd19iSEVmT1BhWFVwZVZudGgtRjNfY2U1QXNSMUNjT1I4ckNsdWxTR2RlQVhjQl9tbXU4R1NxZ1BXX2ppMGlQVW91aG5Y?oc=5" target="_blank" rel="noopener">Câmara dos Deputados aprova Medida Provisória do Desenrola 3.0 para renegociação - conexaoes.com.br</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="setor de transporte solicita veto presidencial ao corte de recursos do sest senat em meio a implementacao da jornada 5x2 - technibus.com.br  atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>16:27</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxNWWI2R29uMmR0NlM4b2N3dFM0UDRzenpqRjYyTjNxa3Z0STdEalB0czJjRWduNFpTaXVqYi1LcHk1eTVXZEVadDhBUlh3M3YzUUxwR1VYZEoycFV5TXpsVDFzOU1UODJBbDN1LVVpUGVaQ3NwRk0zd3h0R0wyNkYyb0JiaDZmejd3NVQwUWQ4MTd2MW4xZ2FPbVJtZzJxTGhIMlp0SldUdzBwNDF3WmtWNnFHRWZpZ2JIeWdiWDh4YlVWUWVSbXFPa1E0WndIam9vcXRvWjA3U2NSS0xrM1l4TXU1UWctV1RxVzJ2YQ?oc=5" target="_blank" rel="noopener">Setor de transporte solicita veto presidencial ao corte de recursos do Sest Senat em meio à implementação da Jornada 5x2 - technibus.com.br</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="camara dos deputados aprova medida provisoria sobre o desenrola brasil 3.0 e prorrogacao do gas do povo - portal vv8  atos do planalto &amp; mps">
               <div class="item-meta"><span class="tag">Atos do Planalto &amp; MPs</span><span>02:04</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaEJ0bElySVRTU21Ob0I2ZGdIdGctaFowcmJnZnctWG9ROFVNT0VUVE54dzdaTDZpRHdiaDc5YkFuaDBkdFo5N1h3YlRnYjBFaGJhOTR1bmVwbUZOTGdwUnh4T2pydlRBelRHNThvSkF3QlNrYUlNcU95bDdvTzhRQW4xQnViSHNpWWY0b2Y3bmhfd25kQWtvVUF1VWdnQVlTY2Y1dUJQb0Z3VHNfdWpnTmI4ZklaSTVXQXdBNlJYMHJmMXZiOEdsWjBNMUxwb3pzMDduaHBjRlZsQQ?oc=5" target="_blank" rel="noopener">Câmara dos Deputados aprova Medida Provisória sobre o Desenrola Brasil 3.0 e prorrogação do Gás do Povo - Portal VV8</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="portaria mec nº 71/2026 - imprensa nacional - in.gov.br  diario oficial da uniao (in.gov.br)">
               <div class="item-meta"><span class="tag">Diário Oficial da União (in.gov.br)</span><span>03:00</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOekU5RDNmQXRiVldFNzUzZFlDekFjUWZNZFJCUW1ZRF9PZkhtYTgtbE5teXVrNklubkFoQlpFb3F4UEtGdGsxbEFVc3Q5UEg5X2lYS0tEbXotU2lvNTVfSEI0WFVuRV9DV1lieWt5VDRJTlJwZHN0NTUzNWVlVkdzRU5SQ1lJYmtjdVktdG9rcEk?oc=5" target="_blank" rel="noopener">Portaria MEC nº 71/2026 - Imprensa Nacional - in.gov.br</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="portaria n°157 - imprensa nacional - in.gov.br  diario oficial da uniao (in.gov.br)">
               <div class="item-meta"><span class="tag">Diário Oficial da União (in.gov.br)</span><span>21:38</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPRXMtUHEzS3QyVWNsMEZ5MFhTcTB2X1E2c2NPV3QwblNNUE1yZzdRd0x2a2VWdnBGS3VoRG5uTkZneHdNSEJ4bFl1VXlOanB1S2FTWklycW5PRDNxUzVEbWliYzhhcm1RdmdCekVSQWxlSVdQQWZJWFRQUmh1S1BJZkVHX1d6R19WeEE?oc=5" target="_blank" rel="noopener">Portaria n°157 - Imprensa Nacional - in.gov.br</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="portaria mec nº 102, de 2 de fevereiro de 2026 - imprensa nacional - gov.br  diario oficial da uniao (in.gov.br)">
               <div class="item-meta"><span class="tag">Diário Oficial da União (in.gov.br)</span><span>07:08</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNVXlNelJ2VjlSb1R3QV9IN2R2RXhBaFZsWnVaVV9ZUEVxTTFEemZwYllMYlVVZmtiaVduQnlzVDktcHAwRU9idmVtWmp6VWhKdkZFQllGZVNOenJsODdwYzRTbWt0NHc1TmxUMTNKUXFSN21zZGwwN3dBRlpJanpSRURvS2JDeEhxVW44ZjA4MA?oc=5" target="_blank" rel="noopener">Portaria MEC Nº 102, de 2 de fevereiro de 2026 - Imprensa Nacional - GOV.BR</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="propina para ibaneis foi transportada em “sacolas amassadas”, diz pf - poder360  df / gdf / mobilidade &amp; clima">
               <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>10:06</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPdFliOUdqNTlEMmEzREg3Q00xN2RGRWlNdEN5bmk3cmJsNm1jQ0J1bUZqWUFONngyZHdMWkxkU0ZuTXpHeHJmTWVXRVhTUktrUXJFRFNsaGlIYWtqbTctSmtXdngtZW9VZ0N3cXkweDEwUk1WaFZGbFEzbl9WeUdpUzY2WExWVGhwMFN4cUd1cFhIVnk5bkFZMkFlQU1fdEQwSEVuYlpNZjJTbnFQ?oc=5" target="_blank" rel="noopener">Propina para Ibaneis foi transportada em “sacolas amassadas”, diz PF - Poder360</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="brasilia museu aberto transforma museu em espaco de arte e luz | radioagencia nacional - agencia brasil  df / gdf / mobilidade &amp; clima">
               <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>08:08</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUjZ1QmhSQkk5ME1ITmxoR0RvdHd2TEthV1o1NmhnXzlJOVItaTlVQ2FqTG5EXzFoeEoxckhQajk2LVEtbXVocjNUZUxIM19EajVGbkJ1dXRoekdpR09SYXNGYlFxV3paUFZMX3FIUTlMcEt0RmVDQ2NkRGJjWW1WQ0RwSlBVXzN5cm5rSUdfNmtzR3ZFcl9ZMkRLUUtsNnRubG5EeHVheTRLbmhwT1BfZ2RXZnAtYTlyOVBlUmx3VkltX0tyc0VxdGVxTEVzRHpBQ282WGV3?oc=5" target="_blank" rel="noopener">Brasília Museu Aberto transforma museu em espaço de arte e luz | Radioagência Nacional - Agência Brasil</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="representantes de sergipe desembarcam em brasilia para a final da olimpiada nacional de empreendedorismo - secretaria de estado da educacao de sergipe  df / gdf / mobilidade &amp; clima">
               <div class="item-meta"><span class="tag">DF / GDF / Mobilidade &amp; Clima</span><span>08:09</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQV3pIeDAxWDBhMm04ZFQzSkZfLS02WWZtNnk4eTBtS0FqZU5QTkdXek4xcUVQbUthbXBJOUVxMkV6VE1NVi1TZW1yU2ZzdmtlMTMzb2ZGUnRwRERkbDJiTTYzWU52N21PdmtWZHJBekJhMXBocEhGTTBjTXZIR1hDMlJkQm4wcXF5b3dURGhXTTVSSzJidHRRWTV4SGRheW5zUTVmLTJNWk10ZENRbmNPcFB2RjM0dFd5SVgxU3MwWllsTHl4Y0RRaQ?oc=5" target="_blank" rel="noopener">Representantes de Sergipe desembarcam em Brasília para a final da Olimpíada Nacional de Empreendedorismo - Secretaria de Estado da Educação de Sergipe</a></h3>
             </article>
@@ -572,47 +604,47 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
             <span class="secao-count">11</span>
           </div>
           <div class="lista">
-            <article class="item searchable">
-              <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>11:49</span></div>
-              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOY3VFM1FXWFdXdjFNaVREYkx3eXZleGQwZjVJRVA4Ulg2QVhEeUxxMGRuNVBHbF80SDhxTkctVS1WcEJOQjRTQllxRzJsbmxZQU13VnV4czlVYk5FeVlOcGcxQjAwUmEzYnl4WUdxVkVicFo5dXN3Ync4S1Q3SjJldW1oUk8zaENkYnc?oc=5" target="_blank" rel="noopener">O ex-ministro convencido a assumir a pasta das Comunicações - PlatôBR</a></h3>
-            </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="flavio dino contra os tres senadores do novo - platobr  bastidores df (o bastidor / platobr / metropoles)">
               <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>18:23</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5wUTRZREZHVG12dnlPaWlGZER3eUNVWkw0LWNmMi1KOUNCd0R6ZmI0Q3ItSE1yaWxiSTZNMFk5cURvVWhLcHU2MWJjTXNYNWZsbGNSMzkzLVdfOGFMd2NMM2hMUndHbTlVdmFPeWJpVGZSNTZUVXc?oc=5" target="_blank" rel="noopener">Flávio Dino contra os três senadores do Novo - PlatôBR</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="a fila da dosimetria anda - o bastidor  bastidores df (o bastidor / platobr / metropoles)">
               <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>15:59</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE8wSXM0NzI4OFNkVHNxTmNDMEZ1S29GemZDQ3RwMUZLVkZhekRwZlAwbGxKSzg2MVFUYVdWM1NSR0NJUTVQbklUZldMblQzdnNrTVpPbHVtUnI1Q0dxYjN4SXJzOFplWlB6bXVj?oc=5" target="_blank" rel="noopener">A fila da dosimetria anda - O Bastidor</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="o plano b de otto - o bastidor  bastidores df (o bastidor / platobr / metropoles)">
               <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>22:11</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE9RRFdmUzQ5OWhCRVZCZy01Wk15N0ZHRDg4aV9SN29tWmNwOHVocER0MG5tb1g5Z0NHT2dTeW4yc1Z6ZVdtWWhkUERrNmxRaFo0bWszU3ZOWlhCVjJxRUJJdUVR?oc=5" target="_blank" rel="noopener">O plano B de Otto - O Bastidor</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="a pressa de castro - o bastidor  bastidores df (o bastidor / platobr / metropoles)">
               <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>23:24</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTFBxLVpIbUtmY2pYMzBhMkU4cTk0czRESVoxQkIwRkNvdjgyWHdZaTVsZlNGWDM1XzQ2M0xnWDZZdnZGd0duczE0blJPZFVtYk1GQ0dwZWpVR3F6dkRNcjRuMUpjTQ?oc=5" target="_blank" rel="noopener">A pressa de Castro - O Bastidor</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="com diploma para deltan - o bastidor  bastidores df (o bastidor / platobr / metropoles)">
               <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>17:29</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Ndk5DbUxwckRCUjhvUDktMWkyMkRHTTRUMWNIYnAzdXB2SHJxZ3ZJSGlmaE1oWUVnYTduTklGdzNvNnAzQ29tX2RpTHlqa2xXbGdQQ29ablBFa0hWekpRT3RKVFVhdDBv?oc=5" target="_blank" rel="noopener">Com diploma para Deltan - O Bastidor</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="sem diploma para deltan - o bastidor  bastidores df (o bastidor / platobr / metropoles)">
               <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>11:59</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kS29KLXpiMTZDcGhXc2g3ZmxIdHYyWTZmZnI5RUh4a0dhT08xT0hNZER6RDJydlE1UlJnMlZNVmRvcTc0UHE3THZzQVFJMFFhTUpib1llT0xaMnY3NUhlWW9ZclY5U25N?oc=5" target="_blank" rel="noopener">Sem diploma para Deltan - O Bastidor</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="a conta de 3,9 bilhoes - o bastidor  bastidores df (o bastidor / platobr / metropoles)">
+              <div class="item-meta"><span class="tag">Bastidores DF (O Bastidor / PlatôBR / Metrópoles)</span><span>20:37</span></div>
+              <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9fYXJnbGtMYjRFdXhlOXM4aEktaFdCcjJ5dGo1c1BoX240bEZxOVlpM0d6TG9odGQtbU5maTlaWHhhODlROFM0M2FuQmNqMGt3ZklRZU56SkE4OTh2TklkMzBXajFzdw?oc=5" target="_blank" rel="noopener">A conta de 3,9 bilhões - O Bastidor</a></h3>
+            </article>
+            <article class="item searchable" data-busca="fux suspende decisao de dino e mantem diplomacao de deltan dallagnol no senado - folha de s.paulo  linha tradicional (folha / estadao / o globo)">
               <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>14:20</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNRlFDTnBfQXFKMF9odGNKTi1vd1djRERRYnFzdWQzRkVTNUhfQ3NtdVFoWkVjVFh4WWZQUXRPMDlicGRBOHJHZWlyeVFUQ3FkMHRGdUx2TWpoS2daYXdaazc5WTJCMnZFX09jbVdaSzdXVDN6NWVWSzhnek8zWmRjVW1PT2FLdmhwZGlyV2tkWm44VUlTOEZOSW9uMnlYZ2JnWnlyeXktTXhRTHh4YWhqRS1UalFjalExejB0WEtKTmZ0RVVmM0Vz?oc=5" target="_blank" rel="noopener">Fux suspende decisão de Dino e mantém diplomação de Deltan Dallagnol no Senado - Folha de S.Paulo</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="bolsonaro pode ficar um ano a mais em regime fechado por falta de estudo e trabalho - folha de s.paulo  linha tradicional (folha / estadao / o globo)">
               <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>04:02</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOSXlBRzhoeldTcWxrWHVvRjhieVJXVG9YNUdvUXpydFpwQ3JVMVJZeWc3eGpFRlZoZk53a1RsSW5HNk9BbTZ1UEZvVVdxWXBfUlJodHdkZXVIaGFSVFhzOW5SQUpWQXl6dnpVTVNKWF9IRTlkY1d5UlFnQ2RzdjlXdGNJSTNqWEt4ZWhPUkI2VE04b0kxRHUxNDd6aXVyZGRQaFN3QmlZbWU3SWFhdF9rLUJIcFB3MGswYUxqWjBqUjVlNWJqbTdYSDExQUZjUQ?oc=5" target="_blank" rel="noopener">Bolsonaro pode ficar um ano a mais em regime fechado por falta de estudo e trabalho - Folha de S.Paulo</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="traidor no massacre da lapa foi entrevistado por filho e neto de traidos, negou ter delatado e morreu poeta - folha de s.paulo  linha tradicional (folha / estadao / o globo)">
               <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>14:18</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxQYXdnWUU4bGJxQjVmYldsS2kwZ3Qwc29RbzdNT2djUzBqY1diWnM0M01CV0RvNDJpTlIzTUpoMFc1a1RyZGlucDd2aVY3MjVWdHNZS2ZiWlpYYlFPajBUYmJWZ240R1E3bzdwd2FaZGo4QlRHdlNpMFQtUUJ0UkpMMmd5ZV9SS29PNklBdi13eVZKOGdwSUZnMDVoQUZUR3BybzlKelJfb3A5MkIwaFlsY0hCWXZWWkNKanAtS2VITXRQVW9qdWFZOWlwaVdRQjUydjRZakNiY3c5blRuYmlGd3pwVUpvaHJONGsybw?oc=5" target="_blank" rel="noopener">Traidor no Massacre da Lapa foi entrevistado por filho e neto de traídos, negou ter delatado e morreu poeta - Folha de S.Paulo</a></h3>
             </article>
-            <article class="item searchable">
+            <article class="item searchable" data-busca="douglas ruas critica contratos da gestao do desembargador ricardo couto - folha de s.paulo  linha tradicional (folha / estadao / o globo)">
               <div class="item-meta"><span class="tag">Linha Tradicional (Folha / Estadão / O Globo)</span><span>04:04</span></div>
               <h3 class="item-titulo"><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQd2JvNWIxMW9ZVjRRc1lSLXlDclIxTjgwTEJsenpDMEJjdnljcWg3QmdUcTltM18tOC1QZUtISW9DZ3BvM19JSy1keTRRaUhXejV1RGVfcHV2RHRKRW5OZVdJU0VBOVMtb2FacndrbjhMU2lwaWs4N0JoOF9vbU1OamotX2s4MkF4eGtBTG9tTzc5X1pKak94MHFSRGdiTGlWNHZ1RkpUWElGcmxGcV9INHdnZGZQblNpcExhWURR?oc=5" target="_blank" rel="noopener">Douglas Ruas critica contratos da gestão do desembargador Ricardo Couto - Folha de S.Paulo</a></h3>
             </article>
@@ -623,9 +655,19 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
         <section class="giro">
           <h2 class="giro-titulo">Giro dos Poderes &amp; DOU</h2>
           <ul class="giro-lista">
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYlJLQWVMNXhxUUhmLWpwNWhCN1hHeTEyWUotNjVxZlYtYXJjNEllZENIZ0pFT0szQVZvbUxOSHMzWkc0MkhPQ3g4TVVRUjdueVhnazA2c0VnVC1FRkxIczlDQndiV0l3eGZTRjMwcE9BTVZpSTZSOFJEZUpLc2E1VFV1UWJFb3d6aFZQeGtSU1pwYS03VDd1Sl81Rjh5Y21KTV80ZGUtcnI?oc=5" target="_blank" rel="noopener">STJ desatou nós do Direito Societário, mas ligou alerta de minoritários - Consultor Jurídico</a><span class="giro-meta">STF / STJ / TCU (JOTA &amp; ConJur) • 19:22</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPWDNyeTdGdFVyR05rcGxhWmExY3JDMnY1dTdjSllJMm9sTmxDTHl6ZG5UcVRJZHhrMmg5WE1ld2ZyOVR5YlpMaW8zcjNueGFhbl9HQ0xWdm5nVXlrWEZCSDZYNFg5bTA2WURCbjF6ZkdZeWFDUG1EUTB3bFFtdlBaUXl4bjhOMlFmUWZDNVB0c2J5VVprRmd6bkhEVWNoNmM?oc=5" target="_blank" rel="noopener">Relator no STJ propõe exigir tentativa extrajudicial antes de ação de consumo - Consultor Jurídico</a><span class="giro-meta">STF / STJ / TCU (JOTA &amp; ConJur) • 16:45</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbHNDazNIUktKMllwSExEMDdQbDIzTi05N0drM1JWVE1ZTHdVYzl2VmZZQWRBU2pQeUxGR1Z0cUN5clVsRjR3SWh0a3RFN2gtbERaREs5dWdkMTZDbGtNZjY1WjlFQjlzN2hZRVBLaGV3Q3lzVmtQa1lEX0lPVnFmcEJlQmVHa1lYLTZhNzFVRmdlblJMTXdHRHRxS1VEMWxZV0w5YlVIQVZSTnJFS3F1WnZ2dW9JZFlPMkEtU3pkZHVldDc0UEliSDlGM2l6MTVsYWpTQmphbnhPcTVTbXJwNWRzS1U?oc=5" target="_blank" rel="noopener">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial.
+            <li class="searchable" data-busca="stj desatou nos do direito societario, mas ligou alerta de minoritarios - consultor juridico  stf / stj / tcu (jota &amp; conjur)"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYlJLQWVMNXhxUUhmLWpwNWhCN1hHeTEyWUotNjVxZlYtYXJjNEllZENIZ0pFT0szQVZvbUxOSHMzWkc0MkhPQ3g4TVVRUjdueVhnazA2c0VnVC1FRkxIczlDQndiV0l3eGZTRjMwcE9BTVZpSTZSOFJEZUpLc2E1VFV1UWJFb3d6aFZQeGtSU1pwYS03VDd1Sl81Rjh5Y21KTV80ZGUtcnI?oc=5" target="_blank" rel="noopener">STJ desatou nós do Direito Societário, mas ligou alerta de minoritários - Consultor Jurídico</a><span class="giro-meta">STF / STJ / TCU (JOTA &amp; ConJur) • 19:22</span></li>
+            <li class="searchable" data-busca="relator no stj propoe exigir tentativa extrajudicial antes de acao de consumo - consultor juridico  stf / stj / tcu (jota &amp; conjur)"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPWDNyeTdGdFVyR05rcGxhWmExY3JDMnY1dTdjSllJMm9sTmxDTHl6ZG5UcVRJZHhrMmg5WE1ld2ZyOVR5YlpMaW8zcjNueGFhbl9HQ0xWdm5nVXlrWEZCSDZYNFg5bTA2WURCbjF6ZkdZeWFDUG1EUTB3bFFtdlBaUXl4bjhOMlFmUWZDNVB0c2J5VVprRmd6bkhEVWNoNmM?oc=5" target="_blank" rel="noopener">Relator no STJ propõe exigir tentativa extrajudicial antes de ação de consumo - Consultor Jurídico</a><span class="giro-meta">STF / STJ / TCU (JOTA &amp; ConJur) • 16:45</span></li>
+            <li class="searchable" data-busca="economia | na madrugada desta quinta-feira (17), a camara aprovou a medida provisoria que cria o desenrola brasil 3.0 e prorroga por cinco anos o gas do povo. o texto segue para sancao presidencial.
+
+a mp autoriza a uniao a destinar ate r$ 15 bilhoes para comprar dividas de inadimplentes, com estimativa de alcancar pelo menos r$ 150 bilhoes em debitos. diferente das edicoes anteriores, o governo podera adquirir as dividas direto dos credores e renegociar com os consumidores, com descontos de pelo menos 90% nos leiloes.
+
+entram dividas abaixo de r$ 10 mil, em atraso entre 720 e 1.645 dias, incluindo emprestimos, comercio e contas de agua e luz. meis tambem foram incluidos. o programa vale ate 30 de junho de 2028.
+
+o gas do povo, que garante recarga gratuita de botijao a cerca de 15 milhoes de familias, fica prorrogado ate 19 de novembro de 2031.
+
+fonte: metropoles, 17/12/2026. foto: kebec nogueira/metropoles.
+
+#economia #desenrola #gasdopovo #camara #g7news - facebook economia | na madrugada desta quinta-feira (17), a camara aprovou a medida provisoria que cria o desenrola brasil 3.0 e prorroga por cinco anos o gas do povo. o texto segue para sancao presidencial. a mp autoriza a uniao a destinar ate r$ 15 bilhoes para comprar dividas de inadim atos do planalto &amp; mps"><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbHNDazNIUktKMllwSExEMDdQbDIzTi05N0drM1JWVE1ZTHdVYzl2VmZZQWRBU2pQeUxGR1Z0cUN5clVsRjR3SWh0a3RFN2gtbERaREs5dWdkMTZDbGtNZjY1WjlFQjlzN2hZRVBLaGV3Q3lzVmtQa1lEX0lPVnFmcEJlQmVHa1lYLTZhNzFVRmdlblJMTXdHRHRxS1VEMWxZV0w5YlVIQVZSTnJFS3F1WnZ2dW9JZFlPMkEtU3pkZHVldDc0UEliSDlGM2l6MTVsYWpTQmphbnhPcTVTbXJwNWRzS1U?oc=5" target="_blank" rel="noopener">ECONOMIA | Na madrugada desta quinta-feira (17), a Câmara aprovou a medida provisória que cria o Desenrola Brasil 3.0 e prorroga por cinco anos o Gás do Povo. O texto segue para sanção presidencial.
 
 A MP autoriza a União a destinar até R$ 15 bilhões para comprar dívidas de inadimplentes, com estimativa de alcançar pelo menos R$ 150 bilhões em débitos. Diferente das edições anteriores, o governo poderá adquirir as dívidas direto dos credores e renegociar com os consumidores, com descontos de pelo menos 90% nos leilões.
 
@@ -636,13 +678,13 @@ O Gás do Povo, que garante recarga gratuita de botijão a cerca de 15 milhões 
 Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
 
 #Economia #Desenrola #GásDoPovo #Câmara #G7News - Facebook</a><span class="giro-meta">Atos do Planalto &amp; MPs • 11:05</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNZlVzSjJLdjdNMklndzZqMzJNUlhyLU1id3FhcjlOX21EdXgxLUlaZVZoWVRTSWRmRFBJRU1McVpiVE1ESnQxSnRRVkxSRTBNY0g3Z24xcXB1cEgzd2k2cGRzYk5tS3RoNE5WQ0lGRUNfUk9ETTVLQmFiZlo2RWhrVU9zZWlrdnFSNExOdld1bXI2ZkJnZ3h4TXR4NFF3MWRxN0I0SDNNNnctT2hXWFRkcW9kOFQ5NXpXLXMzU2pnN3dFaDNYREhKRWUxRE7SAdsBQVVfeXFMT1ZLT0ZSdkVPaWhpX3lZQkR2ajh1aG40Rm5UV1lXbU5RTWxHR3JsSzEwUzNXamFJcFBJMlFpcHNQV1cxWDd3VktEb2tHSjlvUi1vQUFDS0pFcVc0MkxWYnpIMkZoWFlzVmlOcmFCc0JjTkwtMmJqY0tpSzVVajdvVlVPM2ZVWUdXcUVOVk1KdEtwb2Vub3JuaXQ2OWdQTGZrT1A1d0Rvbl9haEhuYTkzOFNXMENaX3NwWTE0T1IzRW9NNnAtcDhKam5fMmV3T0ZhZU54eVZlTXBPcjlZ?oc=5" target="_blank" rel="noopener">Lula 4: veja os ministros já anunciados e os nomes cotados para o novo governo - G1</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 10:26</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxNM1ViOXlVNkRCMkVJWTNJdVp2c3RLTEp6YktzZ0d6VzZ4NHRMLU12VHNyUTJBSnRLcWFVRW1hYkxmc3J0SGQxTVpQek4yOEhkSkhzZHdlSmdBaGktbHFHV2djRVpTOWRtNFJjMkU1djNhRGtWSHRuQmYyYnR3WVkxZjlRRW9fQkxSMENEYk80eEtEeHBxV1NPcVp2bEdRbmluenpEMFA1UTc3WDBOYUFhWmxIQUVHQjVHcWl1OEpQOW5BT01oS0w0QjJYVWZIQXlCRkItQXJzeVJ5MUU5SEJWNGJLTXZmdGw5a0FPYW91TQ?oc=5" target="_blank" rel="noopener">Lula sanciona lei que institucionaliza a Força Nacional do SUS como política de Estado — Planalto - Governo Federal</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 10:18</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPdFliOUdqNTlEMmEzREg3Q00xN2RGRWlNdEN5bmk3cmJsNm1jQ0J1bUZqWUFONngyZHdMWkxkU0ZuTXpHeHJmTWVXRVhTUktrUXJFRFNsaGlIYWtqbTctSmtXdngtZW9VZ0N3cXkweDEwUk1WaFZGbFEzbl9WeUdpUzY2WExWVGhwMFN4cUd1cFhIVnk5bkFZMkFlQU1fdEQwSEVuYlpNZjJTbnFQ?oc=5" target="_blank" rel="noopener">Propina para Ibaneis foi transportada em “sacolas amassadas”, diz PF - Poder360</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 10:06</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ1JyWVlBbmp5b2VmQTl6OWZLM3dZV3VIazAtZUo2aWJyT1dxX2RiRmdid0ozbW9nSG9PX2JRQ2ZlT3ZJcW9KbUVfVU1jZW5PNzJDNk1lOHFXQ2hYRzNGNlpKOXVTN21qVWtOU0pzRWNDeWpKN3M0MFJCUTFyeWw5NWZ1aWtUNFAta2gxSnpaMWhTT1BsUF9Ya0VRZzZPa3BLSENwcUF6MlZLajdxeXkzcGp0V1hYZkNtZ00xYWh2V044WDhUaWstTnMwcV9rUnRIbUxuM3dyZ3o5SjhtUnRzcGxB0gHwAUFVX3lxTE02WXF5MnpqVXFmbnNQa25KS3JoLW95RzBvX2luMjVjejRuU2hKUThVdG5YaFpHTjdKMmRieTJ2WkRTZTVvMHh2XzAyU0JORHVMTzFXUjVrQzQta2R6YmNWcHFCcnpSQU10dDYwcEFsN3ZGZzd5dDRReUdYVzNpZko0TE1RSW42NExsejN1SnUwdHZIRTRVWHUzejE1OTlTaGNlWXpCSWp6THdFeWhpZ1lYT1UxbklZLTA5TVdTdmhscFpFR3Y1dHBfeUxTSlJNMDJQUVlMX2drSEZNMEItbFlWM29ETUxNb3N5TkZDSS1WUA?oc=5" target="_blank" rel="noopener">Senado aprova medida provisória que cria o Desenrola 3.0 - G1</a><span class="giro-meta">Atos do Planalto &amp; MPs • 09:26</span></li>
-            <li class="searchable"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUjZ1QmhSQkk5ME1ITmxoR0RvdHd2TEthV1o1NmhnXzlJOVItaTlVQ2FqTG5EXzFoeEoxckhQajk2LVEtbXVocjNUZUxIM19EajVGbkJ1dXRoekdpR09SYXNGYlFxV3paUFZMX3FIUTlMcEt0RmVDQ2NkRGJjWW1WQ0RwSlBVXzN5cm5rSUdfNmtzR3ZFcl9ZMkRLUUtsNnRubG5EeHVheTRLbmhwT1BfZ2RXZnAtYTlyOVBlUmx3VkltX0tyc0VxdGVxTEVzRHpBQ282WGV3?oc=5" target="_blank" rel="noopener">Brasília Museu Aberto transforma museu em espaço de arte e luz | Radioagência Nacional - Agência Brasil</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 08:08</span></li>
-            <li class="searchable"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/roberta-acioly-pede-continuidade-de-projetos-em-despedida-do-senado" target="_blank" rel="noopener">Roberta Acioly pede continuidade de projetos em despedida do Senado</a><span class="giro-meta">Agência Senado</span></li>
-            <li class="searchable"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/carlos-viana-faz-balanco-dos-oito-anos-de-mandato-no-senado" target="_blank" rel="noopener">Carlos Viana faz balanço dos oito anos de mandato no Senado</a><span class="giro-meta">Agência Senado</span></li>
+            <li class="searchable" data-busca="lula 4: veja os ministros ja anunciados e os nomes cotados para o novo governo - g1  planalto / presidencia / casa civil"><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxNZlVzSjJLdjdNMklndzZqMzJNUlhyLU1id3FhcjlOX21EdXgxLUlaZVZoWVRTSWRmRFBJRU1McVpiVE1ESnQxSnRRVkxSRTBNY0g3Z24xcXB1cEgzd2k2cGRzYk5tS3RoNE5WQ0lGRUNfUk9ETTVLQmFiZlo2RWhrVU9zZWlrdnFSNExOdld1bXI2ZkJnZ3h4TXR4NFF3MWRxN0I0SDNNNnctT2hXWFRkcW9kOFQ5NXpXLXMzU2pnN3dFaDNYREhKRWUxRE7SAdsBQVVfeXFMT1ZLT0ZSdkVPaWhpX3lZQkR2ajh1aG40Rm5UV1lXbU5RTWxHR3JsSzEwUzNXamFJcFBJMlFpcHNQV1cxWDd3VktEb2tHSjlvUi1vQUFDS0pFcVc0MkxWYnpIMkZoWFlzVmlOcmFCc0JjTkwtMmJqY0tpSzVVajdvVlVPM2ZVWUdXcUVOVk1KdEtwb2Vub3JuaXQ2OWdQTGZrT1A1d0Rvbl9haEhuYTkzOFNXMENaX3NwWTE0T1IzRW9NNnAtcDhKam5fMmV3T0ZhZU54eVZlTXBPcjlZ?oc=5" target="_blank" rel="noopener">Lula 4: veja os ministros já anunciados e os nomes cotados para o novo governo - G1</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 10:26</span></li>
+            <li class="searchable" data-busca="propina para ibaneis foi transportada em “sacolas amassadas”, diz pf - poder360  df / gdf / mobilidade &amp; clima"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPdFliOUdqNTlEMmEzREg3Q00xN2RGRWlNdEN5bmk3cmJsNm1jQ0J1bUZqWUFONngyZHdMWkxkU0ZuTXpHeHJmTWVXRVhTUktrUXJFRFNsaGlIYWtqbTctSmtXdngtZW9VZ0N3cXkweDEwUk1WaFZGbFEzbl9WeUdpUzY2WExWVGhwMFN4cUd1cFhIVnk5bkFZMkFlQU1fdEQwSEVuYlpNZjJTbnFQ?oc=5" target="_blank" rel="noopener">Propina para Ibaneis foi transportada em “sacolas amassadas”, diz PF - Poder360</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 10:06</span></li>
+            <li class="searchable" data-busca="nota a imprensa — planalto - www.gov.br  planalto / presidencia / casa civil"><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPbHpuWEZNZnJENXRfdVozdkZZMF8yWldoeFNvYjQtQTVEMXpvNGF0dmRrTUZoNTJVZmJPcWwzdDNNS1VUM0FfaXU4TXczX3FUNmNaOTVlOHVIeXJMbHFNTlk4Vk1wNE1aZXVsRGVCUWFBd3ZKQW1mODNMOUpfQUJ5NXZxbDUyVTdVV0JsSkFhRE8?oc=5" target="_blank" rel="noopener">Nota à Imprensa — Planalto - www.gov.br</a><span class="giro-meta">Planalto / Presidência / Casa Civil • 09:51</span></li>
+            <li class="searchable" data-busca="senado aprova medida provisoria que cria o desenrola 3.0 - g1  atos do planalto &amp; mps"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ1JyWVlBbmp5b2VmQTl6OWZLM3dZV3VIazAtZUo2aWJyT1dxX2RiRmdid0ozbW9nSG9PX2JRQ2ZlT3ZJcW9KbUVfVU1jZW5PNzJDNk1lOHFXQ2hYRzNGNlpKOXVTN21qVWtOU0pzRWNDeWpKN3M0MFJCUTFyeWw5NWZ1aWtUNFAta2gxSnpaMWhTT1BsUF9Ya0VRZzZPa3BLSENwcUF6MlZLajdxeXkzcGp0V1hYZkNtZ00xYWh2V044WDhUaWstTnMwcV9rUnRIbUxuM3dyZ3o5SjhtUnRzcGxB0gHwAUFVX3lxTE02WXF5MnpqVXFmbnNQa25KS3JoLW95RzBvX2luMjVjejRuU2hKUThVdG5YaFpHTjdKMmRieTJ2WkRTZTVvMHh2XzAyU0JORHVMTzFXUjVrQzQta2R6YmNWcHFCcnpSQU10dDYwcEFsN3ZGZzd5dDRReUdYVzNpZko0TE1RSW42NExsejN1SnUwdHZIRTRVWHUzejE1OTlTaGNlWXpCSWp6THdFeWhpZ1lYT1UxbklZLTA5TVdTdmhscFpFR3Y1dHBfeUxTSlJNMDJQUVlMX2drSEZNMEItbFlWM29ETUxNb3N5TkZDSS1WUA?oc=5" target="_blank" rel="noopener">Senado aprova medida provisória que cria o Desenrola 3.0 - G1</a><span class="giro-meta">Atos do Planalto &amp; MPs • 09:26</span></li>
+            <li class="searchable" data-busca="brasilia museu aberto transforma museu em espaco de arte e luz | radioagencia nacional - agencia brasil  df / gdf / mobilidade &amp; clima"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUjZ1QmhSQkk5ME1ITmxoR0RvdHd2TEthV1o1NmhnXzlJOVItaTlVQ2FqTG5EXzFoeEoxckhQajk2LVEtbXVocjNUZUxIM19EajVGbkJ1dXRoekdpR09SYXNGYlFxV3paUFZMX3FIUTlMcEt0RmVDQ2NkRGJjWW1WQ0RwSlBVXzN5cm5rSUdfNmtzR3ZFcl9ZMkRLUUtsNnRubG5EeHVheTRLbmhwT1BfZ2RXZnAtYTlyOVBlUmx3VkltX0tyc0VxdGVxTEVzRHpBQ282WGV3?oc=5" target="_blank" rel="noopener">Brasília Museu Aberto transforma museu em espaço de arte e luz | Radioagência Nacional - Agência Brasil</a><span class="giro-meta">DF / GDF / Mobilidade &amp; Clima • 08:08</span></li>
+            <li class="searchable" data-busca="roberta acioly pede continuidade de projetos em despedida do senado a senadora roberta acioly (republicanos-rr), em pronunciamento no plenario nesta quarta-feira (16), fez um balanco de seus nove meses de mandato e ressaltou a apresentacao de propostas voltadas a saude publica, a protecao das mulheres e aos direitos das pessoas com autismo. a par agencia senado"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/roberta-acioly-pede-continuidade-de-projetos-em-despedida-do-senado" target="_blank" rel="noopener">Roberta Acioly pede continuidade de projetos em despedida do Senado</a><span class="giro-meta">Agência Senado</span></li>
+            <li class="searchable" data-busca="carlos viana faz balanco dos oito anos de mandato no senado ao se despedir do senado, nesta quarta-feira (16), o senador carlos viana (psd-mg) destacou os oito anos de atuacao parlamentar e defendeu o dialogo e o respeito entre diferentes posicoes politicas. em discurso no plenario, ele agradeceu aos eleitores mineiros e aos colegas e afi agencia senado"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/17/carlos-viana-faz-balanco-dos-oito-anos-de-mandato-no-senado" target="_blank" rel="noopener">Carlos Viana faz balanço dos oito anos de mandato no Senado</a><span class="giro-meta">Agência Senado</span></li>
           </ul>
         </section>
       </aside>
@@ -682,13 +724,89 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
   </footer>
 
 <script>
-  function buscar() {
-    const q = document.getElementById('busca').value.toLowerCase().trim();
-    document.querySelectorAll('.searchable').forEach(el => {
-      const txt = el.innerText.toLowerCase();
-      el.style.display = (!q || txt.includes(q)) ? '' : 'none';
-    });
+  function normalizar(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
+  function _textoCard(el) {
+    if (el.dataset && el.dataset.busca) return el.dataset.busca;
+    return normalizar(el.innerText);
+  }
+  function _garantirAvisoBusca() {
+    let el = document.getElementById('buscaVazia');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'buscaVazia';
+      el.className = 'busca-vazia';
+      const nav = document.querySelector('nav.tabs-bar');
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(el, nav.nextSibling);
+      else document.body.insertBefore(el, document.body.firstChild);
+    }
+    return el;
+  }
+  function aplicarBusca() {
+    const inp = document.getElementById('busca');
+    const q = normalizar(inp.value).trim();
+    const tem = q.length > 0;
+
+    if (tem) {
+      const capa = document.getElementById('tab-capa');
+      if (capa && !capa.checked) capa.checked = true;
+    }
+
+    const hero = document.querySelector('main .hero');
+    if (hero) {
+      const okHero = !tem || normalizar(hero.innerText).includes(q);
+      hero.style.display = okHero ? '' : 'none';
+    }
+    document.querySelectorAll('main .eixo').forEach(sec => {
+      let vis = 0;
+      sec.querySelectorAll('.searchable').forEach(el => {
+        const ok = !tem || _textoCard(el).includes(q);
+        el.style.display = ok ? '' : 'none';
+        if (ok) vis++;
+      });
+      sec.style.display = vis > 0 ? '' : 'none';
+    });
+    const giro = document.querySelector('.giro');
+    if (giro) {
+      let vis = 0;
+      giro.querySelectorAll('.searchable').forEach(el => {
+        const ok = !tem || _textoCard(el).includes(q);
+        el.style.display = ok ? '' : 'none';
+        if (ok) vis++;
+      });
+      giro.style.display = vis > 0 ? '' : 'none';
+    }
+
+    const btn = document.getElementById('buscaLimpar');
+    if (btn) btn.classList.toggle('visivel', inp.value.length > 0);
+
+    let achou = 0;
+    document.querySelectorAll('.searchable').forEach(el => { if (el.offsetParent !== null) achou++; });
+    if (hero && hero.offsetParent !== null) achou++;
+
+    const aviso = _garantirAvisoBusca();
+    if (tem && achou === 0) {
+      aviso.textContent = 'Nenhuma notícia encontrada para “' + inp.value + '”.';
+      aviso.style.display = '';
+    } else {
+      aviso.style.display = 'none';
+    }
+  }
+  function buscar() { aplicarBusca(); }
+  function limparBusca() {
+    const inp = document.getElementById('busca');
+    inp.value = '';
+    aplicarBusca();
+    inp.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      const inp = document.getElementById('busca');
+      const ov = document.getElementById('newsOverlay');
+      if (inp && inp.value && !(ov && ov.classList.contains('open'))) limparBusca();
+    }
+  });
 </script>
 
 <script>

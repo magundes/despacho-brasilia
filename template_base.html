@@ -136,6 +136,28 @@
   }
   #busca:focus { border-bottom-color: var(--accent); }
   #busca::placeholder { color: var(--muted); }
+  .busca-wrap { display: inline-flex; align-items: center; gap: 4px; }
+  .busca-limpar {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .busca-limpar:hover { color: var(--text); }
+  .busca-limpar.visivel { display: inline-block; }
+  .busca-vazia {
+    max-width: 1180px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    color: var(--muted);
+    text-align: center;
+  }
 
   /* ── Estrutura ──────────────────────────────────────── */
   .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 44px; }
@@ -317,7 +339,7 @@
       <label class="tab" for="tab-dougdf">DOU &amp; GDF</label>
       <label class="tab" for="tab-bastidores">Bastidores &amp; Divergências</label>
       <span class="tabs-spacer"></span>
-      <input type="search" id="busca" placeholder="Buscar no despacho..." oninput="buscar()">
+      <span class="busca-wrap"><input type="search" id="busca" placeholder="Buscar no despacho..." oninput="buscar()"><button type="button" id="buscaLimpar" class="busca-limpar" onclick="limparBusca()" aria-label="Limpar busca" title="Limpar busca (Esc)">×</button></span>
     </div>
   </nav>
 
@@ -359,13 +381,89 @@
   </footer>
 
 <script>
-  function buscar() {
-    const q = document.getElementById('busca').value.toLowerCase().trim();
-    document.querySelectorAll('.searchable').forEach(el => {
-      const txt = el.innerText.toLowerCase();
-      el.style.display = (!q || txt.includes(q)) ? '' : 'none';
-    });
+  function normalizar(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
+  function _textoCard(el) {
+    if (el.dataset && el.dataset.busca) return el.dataset.busca;
+    return normalizar(el.innerText);
+  }
+  function _garantirAvisoBusca() {
+    let el = document.getElementById('buscaVazia');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'buscaVazia';
+      el.className = 'busca-vazia';
+      const nav = document.querySelector('nav.tabs-bar');
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(el, nav.nextSibling);
+      else document.body.insertBefore(el, document.body.firstChild);
+    }
+    return el;
+  }
+  function aplicarBusca() {
+    const inp = document.getElementById('busca');
+    const q = normalizar(inp.value).trim();
+    const tem = q.length > 0;
+
+    if (tem) {
+      const capa = document.getElementById('tab-capa');
+      if (capa && !capa.checked) capa.checked = true;
+    }
+
+    const hero = document.querySelector('main .hero');
+    if (hero) {
+      const okHero = !tem || normalizar(hero.innerText).includes(q);
+      hero.style.display = okHero ? '' : 'none';
+    }
+    document.querySelectorAll('main .eixo').forEach(sec => {
+      let vis = 0;
+      sec.querySelectorAll('.searchable').forEach(el => {
+        const ok = !tem || _textoCard(el).includes(q);
+        el.style.display = ok ? '' : 'none';
+        if (ok) vis++;
+      });
+      sec.style.display = vis > 0 ? '' : 'none';
+    });
+    const giro = document.querySelector('.giro');
+    if (giro) {
+      let vis = 0;
+      giro.querySelectorAll('.searchable').forEach(el => {
+        const ok = !tem || _textoCard(el).includes(q);
+        el.style.display = ok ? '' : 'none';
+        if (ok) vis++;
+      });
+      giro.style.display = vis > 0 ? '' : 'none';
+    }
+
+    const btn = document.getElementById('buscaLimpar');
+    if (btn) btn.classList.toggle('visivel', inp.value.length > 0);
+
+    let achou = 0;
+    document.querySelectorAll('.searchable').forEach(el => { if (el.offsetParent !== null) achou++; });
+    if (hero && hero.offsetParent !== null) achou++;
+
+    const aviso = _garantirAvisoBusca();
+    if (tem && achou === 0) {
+      aviso.textContent = 'Nenhuma notícia encontrada para “' + inp.value + '”.';
+      aviso.style.display = '';
+    } else {
+      aviso.style.display = 'none';
+    }
+  }
+  function buscar() { aplicarBusca(); }
+  function limparBusca() {
+    const inp = document.getElementById('busca');
+    inp.value = '';
+    aplicarBusca();
+    inp.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      const inp = document.getElementById('busca');
+      const ov = document.getElementById('newsOverlay');
+      if (inp && inp.value && !(ov && ov.classList.contains('open'))) limparBusca();
+    }
+  });
 </script>
 
 <script>
