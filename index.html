@@ -277,14 +277,24 @@
   }
 
   /* ── Assinatura anual (Pix R$ 12) ───────────────────── */
-  .news-cta {
+  .news-cta-bar {
     position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 60;
-    width: min(100%, 760px); border: 1px solid var(--accent); border-bottom: none;
-    border-radius: 12px 12px 0 0; background: var(--accent); color: #fff;
+    width: min(100%, 760px); display: flex; align-items: stretch;
+    border: 1px solid var(--accent); border-bottom: none;
+    border-radius: 12px 12px 0 0; overflow: hidden;
+    background: var(--accent); box-shadow: 0 -6px 24px rgba(0,0,0,.14);
+  }
+  .news-cta {
+    flex: 1 1 auto; border: 0; background: var(--accent); color: #fff;
     font-family: var(--sans); font-size: 0.8rem; font-weight: 700; line-height: 1.3;
-    padding: 10px 16px; cursor: pointer; box-shadow: 0 -6px 24px rgba(0,0,0,.14);
+    padding: 10px 16px; cursor: pointer;
   }
   .news-cta:hover { filter: brightness(1.06); }
+  .news-cta-close {
+    flex: 0 0 auto; width: 40px; border: 0; border-left: 1px solid rgba(255,255,255,.25);
+    background: transparent; color: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .news-cta-close:hover { background: rgba(0,0,0,.18); }
   body { padding-bottom: 58px; }
   .news-overlay {
     position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center;
@@ -703,7 +713,10 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
 
 
 
-  <button class="news-cta" id="newsCta" onclick="abrirNews()">Assine a Newsletter e ajude a manter o site no ar por um valor simbólico de R$ 12 por ano (R$ 1/mês)</button>
+  <div class="news-cta-bar" id="newsCtaBar">
+    <button class="news-cta" id="newsCta" onclick="abrirNews()">Assine a Newsletter e ajude a manter o site no ar por um valor simbólico de R$ 12 por ano (R$ 1/mês)</button>
+    <button type="button" class="news-cta-close" id="newsCtaClose" onclick="fecharBarraNews()" aria-label="Fechar anúncio da newsletter" title="Fechar">×</button>
+  </div>
 
   <div class="news-overlay" id="newsOverlay" role="dialog" aria-modal="true" aria-labelledby="newsTitle" onclick="if (event.target === this) fecharNews()">
     <div class="news-dialog">
@@ -872,9 +885,19 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
       return dias >= 0 && dias < 335;
     } catch (e) { return false; }
   }
+  function _barraNewsFechada() {
+    try { return localStorage.getItem('newsletter_bar_fechada') === 'true'; } catch (e) { return false; }
+  }
+  function _ocultarBarraNews() {
+    const bar = document.getElementById('newsCtaBar') || document.getElementById('newsCta');
+    if (bar) bar.style.display = 'none';
+  }
   function _aplicarEstadoAssinatura() {
-    const cta = document.getElementById('newsCta');
-    if (cta && _assinaturaAtiva()) cta.style.display = 'none';
+    if (_assinaturaAtiva() || _barraNewsFechada()) _ocultarBarraNews();
+  }
+  function fecharBarraNews() {
+    try { localStorage.setItem('newsletter_bar_fechada', 'true'); } catch (e) {}
+    _ocultarBarraNews();
   }
   function concluirAssinatura() {
     try {
@@ -882,8 +905,7 @@ Fonte: Metrópoles, 17/12/2026. Foto: Kebec Nogueira/Metrópoles.
       localStorage.setItem('assinatura_data', new Date().toISOString());
     } catch (e) {}
     fecharNews();
-    const cta = document.getElementById('newsCta');
-    if (cta) cta.style.display = 'none';
+    _ocultarBarraNews();
   }
   _aplicarEstadoAssinatura();
 </script>
