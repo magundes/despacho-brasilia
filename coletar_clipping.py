@@ -242,11 +242,12 @@ def gerar_html(dados, data_str, data_br):
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         t = f.read()
 
-    t = re.sub(r"<title>.*?</title>", f"<title>Despacho Matinal — {data_br}</title>", t, count=1)
+    t = re.sub(r"<title>.*?</title>", f"<title>Radar do Eixo — {data_br}</title>", t, count=1)
+    t = re.sub(r'(<meta property="og:title" content=")[^"]*(">)', lambda m: m.group(1) + f"Radar do Eixo — {data_br}" + m.group(2), t, count=1)
     t = re.sub(r'<div class="masthead-sub">.*?</div>',
                f'<div class="masthead-sub">Brasília • Ações Ministeriais, Poderes &amp; DOU • Edição de {data_br} • 07h30</div>', t, count=1)
     t = re.sub(r'<div class="rodape-inner">.*?</div>',
-               f'<div class="rodape-inner">Despacho Matinal • Edição de {data_br} • 07h30 • Brasília</div>', t, count=1)
+               f'<div class="rodape-inner">Radar do Eixo • Edição de {data_br} • 07h30 • Brasília</div>', t, count=1)
     t = re.sub(r"(<!-- CONTEUDO_START -->)(.*?)(<!-- CONTEUDO_END -->)",
                lambda m: m.group(1) + "\n" + corpo + "\n" + m.group(3), t, count=1, flags=re.DOTALL)
 
