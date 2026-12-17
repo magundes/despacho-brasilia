@@ -44,7 +44,24 @@ FEEDS = {
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 LIMITE_HORAS = 30
+LIMITE_RESUMO = 280
 PASTA_SAIDA = r"C:\Users\mathe\Documents\Obsidian\Magundes Vault\Hermes Vault\04_Referencias\Clipping_Brasilia"
+
+def _cortar_resumo(texto, limite=LIMITE_RESUMO):
+    """Corta o resumo sem mutilar palavra nem frase: termina no ponto mais
+    proximo do limite (se ja tiver passado da metade) ou no ultimo espaco,
+    com reticencias. Sem corte seco no meio da palavra."""
+    if len(texto) <= limite:
+        return texto
+    janela = texto[:limite]
+    fins = list(re.finditer(r"[.!?](?=\s|$)", janela))
+    if fins and fins[-1].end() >= limite * 0.5:
+        return janela[:fins[-1].end()].rstrip()
+    espaco = janela.rfind(" ")
+    if espaco > 0:
+        return janela[:espaco].rstrip(" ,;:-–—") + "…"
+    return janela.rstrip() + "…"
+
 
 def limpar_html(texto):
     if not texto:
@@ -52,7 +69,18 @@ def limpar_html(texto):
     texto = texto.replace("&nbsp;", " ")
     limpo = re.sub(r"<[^>]+>", " ", texto)
     limpo = html.unescape(limpo)
-    return re.sub(r"\s+", " ", limpo).strip()[:280]
+    return _cortar_resumo(re.sub(r"\s+", " ", limpo).strip())
+
+
+def _tirar_fonte(titulo, publicador):
+    """Google News titula '<manchete> - <veiculo>'. O veiculo ja aparece como
+    tag, entao o sufixo sai — so quando bate exatamente com o <source> do feed,
+    para nao mutilar manchete que tenha ' - ' no proprio texto."""
+    t = (titulo or "").strip()
+    pub = (publicador or "").strip()
+    if pub and t.endswith(" - " + pub):
+        return t[: -(len(pub) + 3)].rstrip()
+    return t
 
 TEMPLATE_PATH = r"C:\Users\mathe\Scripts\briefing_brasilia_template.html"
 
@@ -279,7 +307,7 @@ def coletar():
                     xml_data = resp.read()
                 root = ET.fromstring(xml_data)
                 for item in root.findall(".//item")[:8]:
-                    titulo = (item.findtext("title") or "").strip()
+                    titulo = _tirar_fonte(item.findtext("title"), item.findtext("source"))
                     link = (item.findtext("link") or "").strip()
                     desc = limpar_html(item.findtext("description"))
                     pub_raw = item.findtext("pubDate")
