@@ -48,19 +48,28 @@ PASTA_SAIDA = r"C:\Users\mathe\Documents\Obsidian\Magundes Vault\Hermes Vault\04
 def limpar_html(texto):
     if not texto:
         return ""
+    texto = texto.replace("&nbsp;", " ")
     limpo = re.sub(r"<[^>]+>", " ", texto)
+    limpo = html.unescape(limpo)
     return re.sub(r"\s+", " ", limpo).strip()[:280]
 
 TEMPLATE_PATH = r"C:\Users\mathe\Scripts\briefing_brasilia_template.html"
 LIMITE_POR_EIXO = 11
+LIMITE_POR_EDITORIA = 14
 
-EIXOS_TAB = [
-    "Atos Normativos &amp; DOU",
-    "Executivo &amp; Planalto",
-    "Ações Ministeriais &amp; Esplanada",
-    "Congresso Nacional",
-    "Judiciário (STF &amp; Cortes Superiores)",
-    "Bastidores &amp; Divergências",
+EDITORIAS = [
+    ("exec", "Executivo & Ministérios", ["Executivo & Planalto", "Ações Ministeriais & Esplanada"]),
+    ("congresso", "Congresso", ["Congresso Nacional (Pauta & Votações)"]),
+    ("judiciario", "Judiciário", ["Judiciário (STF & Cortes Superiores)"]),
+    ("dougdf", "DOU & GDF", ["Atos Normativos & DOU", "Brasília / GDF"]),
+    ("bastidores", "Bastidores & Divergências", ["Bastidores & Divergências Editoriais"]),
+]
+
+GIRO_EIXOS = [
+    "Atos Normativos & DOU",
+    "Executivo & Planalto",
+    "Congresso Nacional (Pauta & Votações)",
+    "Judiciário (STF & Cortes Superiores)",
     "Brasília / GDF",
 ]
 
@@ -79,53 +88,18 @@ def _sem_fonte(titulo):
     return t.rsplit(" - ", 1)[0].strip() if " - " in t else t
 
 
-def _hora_html(it):
-    hora = it.get("hora")
-    if not hora:
-        return ""
-    return f' <span class="hora" style="color:var(--muted); font-size:0.72rem; margin-left:6px;">{_escapar(hora)}</span>'
-
-
-def _resumo_ou_texto(it):
-    if it.get("resumo"):
-        return it["resumo"]
-    return f'{_sem_fonte(it["titulo"])} {it["fonte"]}'.strip()
-
-
-def _card_html(it):
-    p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
-    return (
-        '            <article class="card searchable">\n'
-        '              <div>\n'
-        f'                <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
-        f'                <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>\n'
-        '              </div>'
-        f'{p}\n'
-        '            </article>'
-    )
-
-
-def _lead_html(it):
-    p = f'\n              <p>{_escapar(_resumo_ou_texto(it))}</p>'
-    return (
-        '            <article class="lead-side-card searchable">\n'
-        f'              <div class="meta"><span class="badge">{_escapar(it["fonte"])}</span>{_hora_html(it)}</div>\n'
-        f'              <h3><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{p}\n'
-        '            </article>'
-    )
-
-
 def _selecionar_itens(dados):
-    selecao = []
     vistos = set()
+    por_eixo = {}
     for nome in FEEDS.keys():
         itens = []
         for it in dados.get(nome, []):
             titulo = (it.get("titulo") or "").strip()
+            titulo = re.sub(r"^(?:Áudio|Vídeo)\s*:\s*", "", titulo, flags=re.IGNORECASE)
             link = (it.get("url") or "").strip()
             if len(titulo) < 15 or not link.startswith("http"):
                 continue
-            if JUNK_TITULO.match(titulo):
+            if JUNK_TITULO.match(titulo) or titulo.lower().startswith("acompanhe ao vivo"):
                 continue
             chave = re.sub(r"\s+", " ", _sem_fonte(titulo).lower()).strip()
             if len(chave) < 10 or chave in vistos:
@@ -141,117 +115,126 @@ def _selecionar_itens(dados):
             itens.append(sel)
             if len(itens) >= LIMITE_POR_EIXO:
                 break
-        selecao.append(itens)
-    return selecao
+        por_eixo[nome] = itens
+
+    editorias = []
+    for eid, titulo, fontes in EDITORIAS:
+        itens = []
+        for nome in fontes:
+            itens.extend(por_eixo.get(nome, []))
+        editorias.append((eid, titulo, itens[:LIMITE_POR_EDITORIA]))
+    return editorias, por_eixo
 
 
-def _montar_noticias(selecao):
-    nomes = list(FEEDS.keys())
-    ativos = [i for i, s in enumerate(selecao) if s]
-    total = sum(len(s) for s in selecao)
+def _item_html(it):
+    meta = f'<span class="tag">{_escapar(it["fonte"])}</span>'
+    if it.get("hora"):
+        meta += f'<span>{_escapar(it["hora"])}</span>'
+    resumo = it.get("resumo")
+    resumo_html = f'\n              <p class="item-resumo">{_escapar(resumo)}</p>' if resumo else ""
+    return (
+        '            <article class="item searchable">\n'
+        f'              <div class="item-meta">{meta}</div>\n'
+        f'              <h3 class="item-titulo"><a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a></h3>{resumo_html}\n'
+        '            </article>'
+    )
+
+
+def _giro_html(por_eixo):
+    vistos = set()
+    itens = []
+    for nome in GIRO_EIXOS:
+        for it in por_eixo.get(nome, [])[:2]:
+            chave = it["titulo"].lower()
+            if chave in vistos:
+                continue
+            vistos.add(chave)
+            itens.append(it)
+    itens.sort(key=lambda x: x.get("hora") or "00:00", reverse=True)
+    linhas = []
+    for it in itens[:10]:
+        meta = _escapar(it["fonte"])
+        if it.get("hora"):
+            meta += " • " + _escapar(it["hora"])
+        linhas.append(
+            '            <li class="searchable">'
+            f'<a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a>'
+            f'<span class="giro-meta">{meta}</span></li>'
+        )
+    return "\n".join(linhas)
+
+
+def _montar_noticias(editorias, por_eixo):
+    ativos = [(eid, titulo, itens) for eid, titulo, itens in editorias if itens]
     if not ativos:
-        raise RuntimeError("Coleta insuficiente para montar a edicao (nenhum eixo com itens).")
-    hero_idx = ativos[0]
-    hero = selecao[hero_idx][0]
-    lados = [selecao[i][0] for i in ativos[1:4]]
-    parte = []
-    parte.append('    <section class="hero-front" data-eixo="hero">')
-    parte.append('          <article class="hero-main searchable">')
-    parte.append(f'            <div class="kicker">MANCHETE DO DIA • {_escapar(nomes[hero_idx])}</div>')
-    parte.append(f'            <h2 class="hero-title"><a href="{_escapar(hero["link"])}" target="_blank" rel="noopener">{_escapar(hero["titulo"])}</a></h2>')
-    parte.append(f'            <p class="hero-summary">{_escapar(_sem_fonte(hero["titulo"]))}</p>')
-    parte.append(f'            <div class="meta-footer">{_escapar(hero["fonte"])}</div>')
-    parte.append('          </article>')
-    parte.append('          <aside class="hero-side">')
-    for it in lados:
-        parte.append(_lead_html(it))
-    parte.append('          </aside>')
-    parte.append('        </section>')
-    for i in ativos:
-        itens = selecao[i]
-        parte.append(f'        <section class="eixo" data-eixo="eixo-{i}">')
-        parte.append(f'          <h2 class="eixo-titulo">{_escapar(nomes[i])}</h2>')
-        parte.append('          <div class="grid">')
+        raise RuntimeError("Coleta insuficiente para montar a edicao (nenhuma editoria com itens).")
+    total = sum(len(itens) for _, _, itens in ativos)
+
+    hero = None
+    for _eid, _titulo, itens in ativos:
         for it in itens:
-            parte.append(_card_html(it))
+            if it.get("resumo"):
+                hero = it
+                break
+        if hero:
+            break
+    if hero is None:
+        hero = ativos[0][2][0]
+    hero_resumo = hero.get("resumo") or ""
+
+    hero_meta = _escapar(hero["fonte"])
+    if hero.get("hora"):
+        hero_meta += " • " + _escapar(hero["hora"])
+
+    parte = []
+    parte.append('    <section class="hero" data-eixo="hero">')
+    parte.append('      <div class="hero-kicker">Manchete principal</div>')
+    parte.append(f'      <h2 class="hero-title"><a href="{_escapar(hero["link"])}" target="_blank" rel="noopener">{_escapar(hero["titulo"])}</a></h2>')
+    if hero_resumo:
+        parte.append(f'      <p class="hero-summary">{_escapar(hero_resumo)}</p>')
+    parte.append(f'      <div class="hero-meta">{hero_meta}</div>')
+    parte.append('    </section>')
+    parte.append('')
+    parte.append('    <div class="layout">')
+    parte.append('      <div class="col-main">')
+    for eid, titulo, itens in ativos:
+        parte.append(f'        <section class="eixo" data-eixo="{eid}">')
+        parte.append('          <div class="secao-head">')
+        parte.append(f'            <h2 class="secao-titulo">{_escapar(titulo)}</h2>')
+        parte.append(f'            <span class="secao-count">{len(itens)}</span>')
+        parte.append('          </div>')
+        parte.append('          <div class="lista">')
+        for it in itens:
+            parte.append(_item_html(it))
         parte.append('          </div>')
         parte.append('        </section>')
+    parte.append('      </div>')
+    parte.append('      <aside class="col-side">')
+    parte.append('        <section class="giro">')
+    parte.append('          <h2 class="giro-titulo">Giro dos Poderes &amp; DOU</h2>')
+    parte.append('          <ul class="giro-lista">')
+    parte.append(_giro_html(por_eixo))
+    parte.append('          </ul>')
+    parte.append('        </section>')
+    parte.append('      </aside>')
+    parte.append('    </div>')
     return "\n".join(parte), total
 
 
-def _format_ptbr(value):
-    s = f"{value:,.2f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".")
-
-
-def _get_crypto_data():
-    try:
-        url = "https://economia.awesomeapi.com.br/last/BTC-BRL,ETH-BRL,SOL-BRL"
-        with urllib.request.urlopen(url, timeout=10) as r:
-            data = json.loads(r.read().decode())
-            return {
-                "BTC": {"price": float(data["BTCBRL"]["bid"]), "pct": float(data["BTCBRL"]["pctChange"])},
-                "ETH": {"price": float(data["ETHBRL"]["bid"]), "pct": float(data["ETHBRL"]["pctChange"])},
-                "SOL": {"price": float(data["SOLBRL"]["bid"]), "pct": float(data["SOLBRL"]["pctChange"])},
-            }
-    except Exception:
-        return {}
-
-
-def _ticker_item(name, price, pct):
-    is_pos = pct >= 0
-    arrow = "▲" if is_pos else "▼"
-    color = "#00c853" if is_pos else "#ff1744"
-    sign = "+" if is_pos else "-"
-    return (
-        f'<span class="rt-item"><strong class="rt-sym">{name}</strong> '
-        f'<span data-ticker="{name}" class="rt-price">{_format_ptbr(price)}</span> '
-        f'<span data-ticker-pct="{name}" class="rt-pct" style="color:{color}">{sign}{abs(pct):.2f}% {arrow}</span></span>'
-    )
-
-
-def _montar_ticker():
-    items = ""
-    for name, price, pct in [
-        ("IBOV", 125430.0, -0.66),
-        ("PETR4", 38.91, -0.33),
-        ("VALE3", 54.59, -1.11),
-        ("ITUB4", 37.97, 0.96),
-    ]:
-        items += _ticker_item(name, price, pct)
-    for name, q in _get_crypto_data().items():
-        items += _ticker_item(name, q["price"], q["pct"])
-    return (
-        f'<div class="rt-track">'
-        f'<div class="rt-group">{items}</div>'
-        f'<div class="rt-group">{items}</div>'
-        f'</div>'
-    )
-
-
 def gerar_html(dados, data_str, data_br):
-    selecao = _selecionar_itens(dados)
-    corpo, total = _montar_noticias(selecao)
+    editorias, por_eixo = _selecionar_itens(dados)
+    corpo, total = _montar_noticias(editorias, por_eixo)
 
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         t = f.read()
 
-    t = re.sub(r"<title>.*?</title>", f"<title>Despacho Executivo Brasília — {data_br}</title>", t, count=1)
-    t = re.sub(r'<div class="sub">Edição de .*?</div>',
-               f'<div class="sub">Edição de {data_br} &bull; {total} Notícias Curadas</div>', t, count=1)
-
-    botoes = [f'<label class="tab" for="tab-todos">Primeira Página ({total})</label>']
-    for i, itens in enumerate(selecao):
-        if not itens:
-            continue
-        botoes.append(f'<label class="tab" for="tab-eixo-{i}">{EIXOS_TAB[i]} ({len(itens)})</label>')
-    t = re.sub(r'<div class="tabs">.*?</div>', '<div class="tabs">' + "".join(botoes) + '</div>', t, count=1, flags=re.DOTALL)
-
-    ini = t.find("<main>")
-    fim = t.find('<section class="newsletter-box">')
-    if ini < 0 or fim < 0 or fim < ini:
-        raise RuntimeError("Template sem <main> ou newsletter-box.")
-    t = t[:ini + len("<main>")] + "\n" + corpo + "\n    " + t[fim:]
+    t = re.sub(r"<title>.*?</title>", f"<title>Despacho Matinal — {data_br}</title>", t, count=1)
+    t = re.sub(r'<div class="masthead-sub">.*?</div>',
+               f'<div class="masthead-sub">Brasília • Ações Ministeriais, Poderes &amp; DOU • Edição de {data_br} • 07h30</div>', t, count=1)
+    t = re.sub(r'<div class="rodape-inner">.*?</div>',
+               f'<div class="rodape-inner">Despacho Matinal • Edição de {data_br} • 07h30 • Brasília</div>', t, count=1)
+    t = re.sub(r"(<!-- CONTEUDO_START -->)(.*?)(<!-- CONTEUDO_END -->)",
+               lambda m: m.group(1) + "\n" + corpo + "\n" + m.group(3), t, count=1, flags=re.DOTALL)
 
     os.makedirs(PASTA_SAIDA, exist_ok=True)
     caminho_html = os.path.join(PASTA_SAIDA, f"Briefing_Brasilia_{data_str}.html")
