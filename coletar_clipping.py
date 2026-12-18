@@ -13,6 +13,31 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import validacao_links
+import funil_estrutural
+
+
+def _carregar_env():
+    """Carrega segredos de Scripts/.env (fora do Git) para o ambiente.
+
+    Lê linhas `CHAVE=valor`, ignora comentários e linhas vazias. Não sobrescreve
+    variável já definida no ambiente do processo.
+    """
+    caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    try:
+        with open(caminho, "r", encoding="utf-8", errors="replace") as f:
+            for linha in f:
+                linha = linha.strip()
+                if not linha or linha.startswith("#") or "=" not in linha:
+                    continue
+                chave, _, valor = linha.partition("=")
+                chave = chave.strip()
+                if chave and chave not in os.environ:
+                    os.environ[chave] = valor.strip().strip('"').strip("'")
+    except OSError:
+        pass
+
+
+_carregar_env()
 
 FEEDS = {
     "Atos Normativos & DOU": [
@@ -88,7 +113,8 @@ def _tirar_fonte(titulo, publicador):
 TEMPLATE_PATH = r"C:\Users\mathe\Scripts\briefing_brasilia_template.html"
 
 # === NEWSLETTER (assinatura anual Pix R$ 12) ===
-PIX_CODE = "00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A"
+# PIX_CODE vem do ambiente (.env, fora do Git) — nunca hardcode.
+PIX_CODE = os.getenv("PIX_CODE", "")
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdlNc0UYvXq7WoKY3d4lU29XGWYWMCbQtP0-pRgxE243u4gEw/viewform"
 LIMITE_POR_EIXO = 11
 LIMITE_POR_EDITORIA = 14
@@ -150,13 +176,24 @@ def _selecionar_itens(dados):
             if len(chave) < 10 or chave in vistos:
                 continue
             vistos.add(chave)
-            sel = {"titulo": titulo, "link": link, "fonte": (it.get("fonte") or "Brasília").strip()}
+            fonte_nome = (it.get("fonte") or "Brasília").strip()
+            resumo = (it.get("resumo") or "").strip()
+
+            # Funil estrutural (foco "brasilia"): aprova fatos estruturais +
+            # decisão formal; corta ruído protocolar/social. PL 743/2025 (eVTOL)
+            # ganha bônus de abertura (regra de ouro).
+            r = funil_estrutural.pontuar(titulo, resumo, fonte_nome, foco="brasilia")
+            if not r["aprovado"]:
+                continue
+
+            sel = {"titulo": titulo, "link": link, "fonte": fonte_nome}
+            sel["score"] = r["score"]
+            sel["tag"] = r["tag"]
             if validacao_links.tem_paywall(link):
                 sel["paywall"] = True
             hora = (it.get("hora") or "").strip()
             if hora:
                 sel["hora"] = hora
-            resumo = (it.get("resumo") or "").strip()
             if resumo and len(resumo) >= 20 and chave not in resumo.lower():
                 sel["resumo"] = resumo
             itens.append(sel)
