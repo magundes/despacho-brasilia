@@ -293,6 +293,154 @@ def gerar_html(dados, data_str, data_br):
     return caminho_html
 
 
+# === NEWSLETTER POR E-MAIL (HTML inline, sem CSS externo nem JS) ===
+EMAIL_NOME = "Radar do Eixo"
+EMAIL_SUBTITULO = "Brasília • Ações Ministeriais, Poderes & DOU"
+EMAIL_SITE = "https://radardoeixo.com.br/"
+
+
+def _email_dek(texto, limite=180):
+    t = re.sub(r"\s+", " ", (texto or "")).strip()
+    if len(t) <= limite:
+        return t
+    jan = t[:limite]
+    fins = list(re.finditer(r"[.!?](?=\s|$)", jan))
+    if fins and fins[-1].end() >= limite * 0.5:
+        return jan[:fins[-1].end()].rstrip() + "…"
+    esp = jan.rfind(" ")
+    if esp > 0:
+        return jan[:esp].rstrip(" ,;:-–—") + "…"
+    return jan.rstrip() + "…"
+
+
+def manchetes_email(dados, max_por_editoria=2, limite=13):
+    """Seleciona as manchetes do dia a partir do mesmo `dados` de gerar_html()."""
+    editorias, _ = _selecionar_itens(dados)
+    ativos = [(eid, titulo, itens) for eid, titulo, itens in editorias if itens]
+    if not ativos:
+        raise RuntimeError("Sem itens para o e-mail.")
+    hero = None
+    for _eid, _titulo, itens in ativos:
+        for it in itens:
+            if it.get("resumo"):
+                hero = it
+                break
+        if hero:
+            break
+    if hero is None:
+        hero = ativos[0][2][0]
+    manchetes = [{
+        "cartola": "Manchete principal",
+        "titulo": hero["titulo"],
+        "linha_fina": hero.get("resumo") or "",
+        "link": hero["link"],
+        "fonte": hero.get("fonte") or "",
+    }]
+    vistos = {hero["link"]}
+    for _eid, titulo, itens in ativos:
+        n = 0
+        for it in itens:
+            if len(manchetes) >= limite:
+                break
+            if it["link"] in vistos:
+                continue
+            if n >= max_por_editoria:
+                break
+            manchetes.append({
+                "cartola": titulo,
+                "titulo": it["titulo"],
+                "linha_fina": it.get("resumo") or "",
+                "link": it["link"],
+                "fonte": it.get("fonte") or "",
+            })
+            vistos.add(it["link"])
+            n += 1
+        if len(manchetes) >= limite:
+            break
+    return manchetes
+
+
+def _email_item_html(m, destaque=False):
+    cartola = _escapar(html.unescape(m.get("cartola") or ""))
+    titulo = _escapar(m.get("titulo") or "")
+    dek = _email_dek(m.get("linha_fina") or "")
+    link = _escapar(m.get("link") or "#")
+    fonte = (m.get("fonte") or "").strip()
+    rotulo = _escapar(("Ler no " + fonte) if fonte else "Ler matéria")
+    if destaque:
+        tamanho, fundo, cor_cartola = "25px", "background-color:#F8F5EE;", "#7A5C22"
+    else:
+        tamanho, fundo, cor_cartola = "19px", "", "#9A7B3C"
+    dek_html = (
+        f'<p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;'
+        f'line-height:1.55;color:#3B3F45;">{_escapar(dek)}</p>' if dek else ""
+    )
+    return (
+        f'<tr><td style="padding:22px 30px 18px 30px;{fundo}border-bottom:1px solid #E8E1D2;">'
+        f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.6px;'
+        f'text-transform:uppercase;color:{cor_cartola};font-weight:bold;">{cartola}</div>'
+        f'<h2 style="margin:7px 0 8px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:{tamanho};'
+        f'line-height:1.25;color:#14181D;font-weight:bold;">{titulo}</h2>'
+        f'{dek_html}'
+        f'<a href="{link}" target="_blank" rel="noopener" style="font-family:Arial,Helvetica,sans-serif;'
+        f'font-size:12px;color:#7A5C22;text-decoration:underline;">{rotulo} →</a>'
+        f'</td></tr>'
+    )
+
+
+def gerar_html_email(manchetes_ou_dados, data_br):
+    """Newsletter em HTML inline (sem CSS externo, sem JS) do Radar do Eixo.
+
+    Aceita a lista pronta de manchetes (cartola, titulo, linha_fina, link, fonte)
+    ou o dict `dados` de coletar()/gerar_html(). A primeira manchete é o destaque.
+    """
+    if isinstance(manchetes_ou_dados, dict):
+        manchetes = manchetes_email(manchetes_ou_dados)
+    else:
+        manchetes = list(manchetes_ou_dados)
+    manchetes = manchetes[:13]
+    linhas = "".join(_email_item_html(m, destaque=(i == 0)) for i, m in enumerate(manchetes))
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{EMAIL_NOME} — {_escapar(data_br)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F8F5EE;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F8F5EE;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#FFFDF8;border:1px solid #DED8C9;">
+<tr><td style="padding:30px 30px 22px 30px;background-color:#F8F5EE;border-top:4px solid #9A7B3C;border-bottom:1px solid #DED8C9;font-family:Arial,Helvetica,sans-serif;">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9A7B3C;font-weight:bold;">{_escapar(EMAIL_SUBTITULO)}</div>
+<h1 style="margin:8px 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#14181D;">{_escapar(EMAIL_NOME)}</h1>
+<div style="font-size:13px;color:#7A5C22;font-weight:bold;">Edição de {_escapar(data_br)}</div>
+</td></tr>
+{linhas}
+<tr><td style="padding:22px 30px 26px 30px;background-color:#F8F5EE;border-top:1px solid #DED8C9;font-family:Arial,Helvetica,sans-serif;">
+<p style="margin:0 0 6px 0;font-size:13px;line-height:1.5;color:#5B5648;">Leia a edição completa, com todas as seções, em <a href="{EMAIL_SITE}" target="_blank" rel="noopener" style="color:#7A5C22;font-weight:bold;text-decoration:underline;">radardoeixo.com.br</a>.</p>
+<p style="margin:0;font-size:11px;color:#8A8372;">Você recebe este e-mail porque assinou a newsletter do Radar do Eixo.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>"""
+
+
+def _enviar_email_newsletter(dados, data_br):
+    try:
+        _scripts = r"C:\Users\mathe\Scripts"
+        if _scripts not in sys.path:
+            sys.path.insert(0, _scripts)
+        import enviar_newsletter
+        r = enviar_newsletter.enviar_edicao("eixo", dados=dados, data_br=data_br)
+        if r:
+            print(f"[email] newsletter enviada: {r}", file=sys.stderr)
+    except Exception as e:
+        print(f"[email] falha ao enviar newsletter: {e}", file=sys.stderr)
+
+
 def coletar():
     agora = datetime.now(timezone.utc)
     agora_br = datetime.now()
@@ -343,6 +491,7 @@ def coletar():
         "dados": resultado
     }
     print(json.dumps(saida, ensure_ascii=False, indent=2))
+    _enviar_email_newsletter(resultado, agora_br.strftime("%d/%m/%Y"))
 
 if __name__ == "__main__":
     coletar()
