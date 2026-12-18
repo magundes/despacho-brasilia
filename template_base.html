@@ -380,6 +380,15 @@
     color: var(--muted);
     text-align: center;
   }
+  .rodape-eco { margin-top: 6px; }
+  .rodape-eco a {
+    color: var(--gold-ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+  .rodape-eco a:hover,
+  .rodape-eco a:focus-visible { border-bottom-color: var(--gold-ink); }
 
   /* ── Filtro por editoria (CSS puro, sem JS) ─────────── */
   #tab-exec:checked ~ main .hero,
@@ -644,7 +653,9 @@
   </div>
 
   <footer class="rodape">
-    <div class="rodape-inner">Radar do Eixo • Edição de 17/12/2026 • 07h30 • Brasília</div>
+    <div class="rodape-inner">Radar do Eixo • Edição de 17/12/2026 • 07h30 • Brasília
+      <div class="rodape-eco">Ecossistema <a href="https://magundes.github.io/radar-modais/" target="_blank" rel="noopener noreferrer">Radar Modais</a> • <a href="https://pregaomatinal.com.br" target="_blank" rel="noopener noreferrer">Pregão Matinal</a></div>
+    </div>
   </footer>
 
 <script>
