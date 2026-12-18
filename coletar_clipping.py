@@ -455,7 +455,7 @@ def _enviar_email_newsletter(dados, data_br):
         print(f"[email] falha ao enviar newsletter: {e}", file=sys.stderr)
 
 
-def coletar():
+def coletar(enviar_email=True):
     agora = datetime.now(timezone.utc)
     agora_br = datetime.now()
     resultado = {}
@@ -519,7 +519,13 @@ def coletar():
         },
     }
     print(json.dumps(saida, ensure_ascii=False, indent=2))
-    _enviar_email_newsletter(resultado, agora_br.strftime("%d/%m/%Y"))
+    if enviar_email:
+        _enviar_email_newsletter(resultado, agora_br.strftime("%d/%m/%Y"))
 
 if __name__ == "__main__":
-    coletar()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--no-email", dest="enviar_email", action="store_false", help="Não enviar a newsletter por e-mail")
+    parser.set_defaults(enviar_email=True)
+    args = parser.parse_args()
+    coletar(enviar_email=args.enviar_email)
