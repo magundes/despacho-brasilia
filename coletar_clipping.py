@@ -11,6 +11,9 @@ from email.utils import parsedate_to_datetime
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import validacao_links
+
 FEEDS = {
     "Atos Normativos & DOU": [
         ("Atos do Planalto & MPs", "https://news.google.com/rss/search?q=(%22Di%C3%A1rio+Oficial+da+Uni%C3%A3o%22+OR+%22Medida+Provis%C3%B3ria%22+OR+%22decreto+presidencial%22+OR+%22veto+presidencial%22)+when:1d&hl=pt-BR&gl=BR&ceid=BR:pt-419"),
@@ -148,6 +151,8 @@ def _selecionar_itens(dados):
                 continue
             vistos.add(chave)
             sel = {"titulo": titulo, "link": link, "fonte": (it.get("fonte") or "Brasília").strip()}
+            if validacao_links.tem_paywall(link):
+                sel["paywall"] = True
             hora = (it.get("hora") or "").strip()
             if hora:
                 sel["hora"] = hora
@@ -168,10 +173,15 @@ def _selecionar_itens(dados):
     return editorias, por_eixo
 
 
+def _selo_paywall(it):
+    return '<span class="selo-assinante">Assinante</span>' if it.get("paywall") else ""
+
+
 def _item_html(it):
     meta = f'<span class="tag">{_escapar(it["fonte"])}</span>'
     if it.get("hora"):
         meta += f'<span>{_escapar(it["hora"])}</span>'
+    meta += _selo_paywall(it)
     resumo = it.get("resumo")
     resumo_html = f'\n              <p class="item-resumo">{_escapar(resumo)}</p>' if resumo else ""
     return (
@@ -198,6 +208,8 @@ def _giro_html(por_eixo):
         meta = _escapar(it["fonte"])
         if it.get("hora"):
             meta += " • " + _escapar(it["hora"])
+        if it.get("paywall"):
+            meta += ' <span class="selo-assinante">Assinante</span>'
         linhas.append(
             f'            <li class="searchable" data-busca="{_escapar(_busca_item(it))}">'
             f'<a href="{_escapar(it["link"])}" target="_blank" rel="noopener">{_escapar(it["titulo"])}</a>'
@@ -227,6 +239,8 @@ def _montar_noticias(editorias, por_eixo):
     hero_meta = _escapar(hero["fonte"])
     if hero.get("hora"):
         hero_meta += " • " + _escapar(hero["hora"])
+    if hero.get("paywall"):
+        hero_meta = '<span class="selo-assinante">Assinante</span> ' + hero_meta
 
     parte = []
     parte.append('    <section class="hero" data-eixo="hero">')
@@ -445,6 +459,8 @@ def coletar():
     agora = datetime.now(timezone.utc)
     agora_br = datetime.now()
     resultado = {}
+    descartados_fora_do_ar = 0
+    com_paywall = 0
 
     for eixo, fontes in FEEDS.items():
         itens_eixo = []
@@ -474,6 +490,9 @@ def coletar():
                             pass
 
                     if recente and titulo and link:
+                        if not validacao_links.link_esta_no_ar(link):
+                            descartados_fora_do_ar += 1
+                            continue
                         itens_eixo.append({
                             "fonte": nome_fonte,
                             "titulo": titulo,
@@ -486,9 +505,18 @@ def coletar():
         resultado[eixo] = itens_eixo
 
     arquivo_html = gerar_html(resultado, agora_br.strftime("%Y-%m-%d"), agora_br.strftime("%d/%m/%Y"))
+    editorias, _ = _selecionar_itens(resultado)
+    for _, _, itens in editorias:
+        for it in itens:
+            if it.get("paywall"):
+                com_paywall += 1
     saida = {
         "arquivo_html": arquivo_html,
-        "dados": resultado
+        "dados": resultado,
+        "metricas": {
+            "descartados_fora_do_ar": descartados_fora_do_ar,
+            "com_selo_assinante": com_paywall,
+        },
     }
     print(json.dumps(saida, ensure_ascii=False, indent=2))
     _enviar_email_newsletter(resultado, agora_br.strftime("%d/%m/%Y"))
