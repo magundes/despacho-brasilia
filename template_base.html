@@ -390,6 +390,82 @@
   .rodape-eco a:hover,
   .rodape-eco a:focus-visible { border-bottom-color: var(--gold-ink); }
 
+  /* ── Newsletter (bloco discreto acima do rodapé) ─────── */
+  .news-assinar {
+    max-width: var(--max);
+    margin: 40px auto 0;
+    padding: 22px var(--gutter) 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-family: var(--sans);
+  }
+  .news-assinar h2 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .news-assinar-sub {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .news-assinar-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: stretch;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .news-assinar-label {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .news-assinar-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .news-assinar-input::placeholder { color: var(--muted); opacity: 1; }
+  .news-assinar-input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+    border-color: var(--gold);
+  }
+  .news-assinar-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cta-ink);
+    background: var(--cta-bg);
+    border: 1px solid var(--cta-bg);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .news-assinar-btn:hover { filter: brightness(1.08); }
+  .news-assinar-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .news-assinar-ok {
+    min-height: 1.2em;
+    margin: 10px 0 0;
+    font-size: 0.8125rem;
+    color: var(--gold-ink);
+  }
+
   /* ── Filtro por editoria (CSS puro, sem JS) ─────────── */
   #tab-exec:checked ~ main .hero,
   #tab-exec:checked ~ main .eixo:not([data-eixo="exec"]),
@@ -402,107 +478,6 @@
   #tab-bastidores:checked ~ main .hero,
   #tab-bastidores:checked ~ main .eixo:not([data-eixo="bastidores"]) {
     display: none;
-  }
-
-  /* ── Assinatura anual (Pix R$ 12) ───────────────────── */
-  .news-cta-bar {
-    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 60;
-    width: min(100%, 760px); display: flex; align-items: stretch;
-    border-radius: 10px 10px 0 0; overflow: hidden;
-    background: var(--cta-bg);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-shadow: 0 -8px 28px rgba(0, 0, 0, .18);
-  }
-  .news-cta {
-    flex: 1 1 auto; min-height: var(--cta-h);
-    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px;
-    border: 0; background: none; color: var(--cta-ink); text-align: left;
-    font-family: var(--sans); padding: 9px 16px; cursor: pointer;
-  }
-  .news-cta { font-size: 0.875rem; }
-  .news-cta strong { font-size: 0.875rem; font-weight: 700; line-height: 1.25; letter-spacing: 0.005em; }
-  .news-cta span { font-size: 0.75rem; line-height: 1.3; color: var(--cta-sub); }
-  .news-cta:hover span { color: var(--cta-ink); }
-  .news-cta-close {
-    flex: 0 0 46px; width: 46px; border: 0; border-left: 1px solid rgba(0, 0, 0, .18);
-    background: transparent; color: var(--cta-ink); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0;
-  }
-  .news-cta-close:hover { background: rgba(0, 0, 0, .12); }
-  .news-cta:focus-visible, .news-cta-close:focus-visible { outline: 2px solid var(--cta-ink); outline-offset: -3px; }
-
-  .news-overlay {
-    position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center;
-    padding: 16px; background: rgba(8, 10, 14, .72);
-  }
-  .news-overlay.open { display: flex; }
-  body.modal-aberta .news-cta-bar { visibility: hidden; }
-  .news-dialog {
-    position: relative; width: min(100%, 540px); max-height: calc(100dvh - 32px); overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--card); color: var(--ink); border: 1px solid var(--border);
-    border-top: 4px solid var(--gold); border-radius: 10px; padding: 26px 24px 22px;
-    font-family: var(--sans); box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
-  }
-  .news-dialog:focus { outline: none; }
-  .news-close {
-    position: absolute; top: 2px; right: 2px;
-    display: flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; border: 0; border-radius: 50%;
-    background: none; color: var(--muted); font-size: 1.75rem; line-height: 1; cursor: pointer; padding: 0;
-  }
-  .news-close:hover { color: var(--ink); background: var(--bg); }
-  .news-kicker {
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold-ink); margin: 0 0 6px; padding-right: 44px;
-  }
-  .news-pix-detalhe { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--border); }
-  .news-dialog h3 { font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; margin: 0 0 8px; padding-right: 36px; text-wrap: balance; }
-  .news-step > p:not([class]) { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); margin: 0 0 14px; }
-  .news-qr-bloco { margin: 16px 0 0; text-align: center; }
-  .news-qr { display: block; margin: 0 auto; width: 100%; max-width: 168px; height: auto; background: #fff; border-radius: 8px; padding: 8px; border: 1px solid var(--border); }
-  .news-qr-cap { font-size: 0.75rem; line-height: 1.4; color: var(--muted); margin: 8px auto 0; max-width: 34ch; }
-  .news-pix-detalhe { margin: 0; }
-  .news-pix-detalhe > summary {
-    display: flex; align-items: center; gap: 6px;
-    min-height: 44px; padding: 4px 0;
-    font-size: 0.8125rem; font-weight: 600; color: var(--navy);
-    cursor: pointer; list-style: none;
-  }
-  .news-pix-detalhe > summary::-webkit-details-marker { display: none; }
-  .news-pix-detalhe > summary::before { content: "+"; width: 1em; text-align: center; color: var(--gold-ink); font-size: 1rem; line-height: 1; font-weight: 700; }
-  .news-pix-detalhe[open] > summary::before { content: "–"; }
-  .news-pix-detalhe > summary:hover { color: var(--gold-ink); }
-  .news-pix-label { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
-  .news-pixcode {
-    display: block; width: 100%; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--ink-soft);
-    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px;
-    resize: none; word-break: break-all; cursor: text;
-  }
-  .news-pixcode:focus { border-color: var(--gold); background: var(--card); }
-  .news-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-  .news-btn {
-    font-family: inherit; font-size: 0.875rem; font-weight: 700; line-height: 1.3;
-    min-height: 46px; padding: 11px 14px; border-radius: 6px;
-    border: 1px solid var(--cta-bg); background: var(--cta-bg); color: var(--cta-ink);
-    cursor: pointer;
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-  }
-  .news-btn:hover { filter: brightness(1.06); }
-  .news-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .news-btn.copiado { background: var(--ink); border-color: var(--ink); color: var(--bg); filter: none; }
-  .news-btn.copiado:hover { filter: brightness(1.06); }
-  .news-btn.secundary { background: transparent; color: var(--ink-soft); border-color: var(--border); font-weight: 600; min-height: 44px; }
-  .news-btn.secundary:hover { background: var(--bg); border-color: var(--rule); color: var(--ink); filter: none; }
-  .news-step.copiou .news-btn.secundary { border-color: var(--gold); color: var(--ink); }
-  .news-feedback { min-height: 0; margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--gold-ink); }
-  .news-feedback:empty { display: none; }
-  .news-loading { font-size: 0.8125rem; color: var(--muted); margin: 0 0 6px; }
-  .news-frame { display: block; width: 100%; height: clamp(320px, 54vh, 520px); border: 0; border-radius: 4px; background: #fff; }
-  .news-link { display: block; margin-top: 10px; text-align: center; font-size: 0.8125rem; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; }
-  .news-nota { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); margin: 12px 0 0; text-align: center; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto !important; }
   }
 
   @media (max-width: 860px) {
@@ -541,19 +516,6 @@
     .giro-lista a { display: inline-block; padding: 4px 0; margin: -4px 0; }
     .item-resumo { font-size: 0.9375rem; }
     .secao-titulo { font-size: 1.25rem; }
-    .news-dialog { padding: 22px 18px 18px; }
-    .news-pixcode { font-size: 1rem; }
-    .news-qr { max-width: 132px; }
-    .news-qr-bloco { margin-top: 14px; }
-  }
-  @media (max-width: 560px) {
-    .news-overlay { padding: 0; align-items: flex-end; }
-    .news-dialog {
-      width: 100%; max-height: calc(100dvh - 24px);
-      border-radius: 14px 14px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
-      padding: 22px 18px calc(18px + env(safe-area-inset-bottom, 0px));
-    }
-    .news-cta-bar { width: 100%; border-radius: 0; }
   }
 </style>
 </head>
@@ -606,51 +568,16 @@
 <!-- CONTEUDO_END -->
   </main>
 
-  <div class="news-cta-bar" id="newsCtaBar" role="region" aria-label="Assine a newsletter">
-    <button class="news-cta" id="newsCta" onclick="abrirNews()">
-      <strong>Assine a newsletter — R$ 12/ano</strong>
-      <span>R$ 1 por mês para manter o Radar do Eixo no ar</span>
-    </button>
-    <button type="button" class="news-cta-close" id="newsCtaClose" onclick="fecharBarraNews()" aria-label="Fechar aviso de assinatura" title="Fechar">×</button>
-  </div>
-
-  <div class="news-overlay" id="newsOverlay" role="dialog" aria-modal="true" aria-labelledby="newsTitle" onclick="if (event.target === this) fecharNews()">
-    <div class="news-dialog" id="newsDialog" tabindex="-1">
-      <button class="news-close" onclick="fecharNews()" aria-label="Fechar assinatura">×</button>
-      <div class="news-step" id="newsStep1">
-        <p class="news-kicker">Apoie o Radar do Eixo</p>
-        <h3 id="newsTitle">Assine a newsletter por R$ 12/ano</h3>
-        <p>Copie o código, pague R$ 12,00 no app do seu banco e volte para fazer o cadastro — é por ele que a edição das 07h30 chega.</p>
-        <div class="news-btns">
-          <button type="button" class="news-btn" id="btnCopyPix" onclick="copiarPix()">Copiar código Pix</button>
-          <p class="news-feedback" id="pixFeedback" role="status" aria-live="polite"></p>
-          <button type="button" class="news-btn secundary" onclick="irParaCadastro()">Já paguei — ir para o cadastro</button>
-        </div>
-        <details class="news-pix-detalhe">
-          <summary>Não copiou? Mostrar o código</summary>
-          <label class="news-pix-label" for="pixCode">Pix Copia e Cola</label>
-          <textarea id="pixCode" class="news-pixcode" rows="3" readonly onclick="this.select()">00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A</textarea>
-        </details>
-        <div class="news-qr-bloco">
-          <img class="news-qr" src="pix-pregao.png" width="208" height="208" alt="QR Code Pix da assinatura anual de R$ 12,00">
-          <p class="news-qr-cap">Pagar em outro aparelho: leia o QR Code com o app do banco.</p>
-        </div>
-      </div>
-      <div class="news-step" id="newsStep2" style="display:none">
-        <p class="news-kicker">Etapa 2 de 2</p>
-        <h3 id="newsTitle2">Falta só o cadastro</h3>
-        <p>Informe seu melhor e-mail. É por ele que a newsletter chega todos os dias.</p>
-        <p class="news-loading" id="newsLoading">Carregando o formulário…</p>
-        <iframe class="news-frame" id="newsFrame" title="Formulário de assinatura — Radar do Eixo" src="about:blank" data-src="__FORM_EMBED_URL__" loading="lazy" onload="if (this.src.indexOf('docs.google.com') > -1) document.getElementById('newsLoading').style.display = 'none';"></iframe>
-        <a class="news-link" href="__FORM_URL__" target="_blank" rel="noopener">Não abriu? Abrir o formulário em nova aba</a>
-        <p class="news-nota">A validação do Pix é feita manualmente; seu apoio anual fica ativo assim que conferirmos o extrato.</p>
-        <div class="news-btns">
-          <button type="button" class="news-btn" onclick="concluirAssinatura()">Concluí meu cadastro — liberar o site</button>
-          <button type="button" class="news-btn secundary" onclick="voltarPix()">Voltar e copiar o Pix</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <section class="news-assinar" aria-labelledby="newsAssinarTitulo">
+    <h2 id="newsAssinarTitulo">Receba o briefing no seu e-mail</h2>
+    <p class="news-assinar-sub">Resumo diário dos principais movimentos do setor, direto na sua caixa de entrada.</p>
+    <form class="news-assinar-form" id="newsAssinarForm" action="#" method="post" novalidate>
+      <label class="news-assinar-label" for="newsAssinarEmail">Seu e-mail</label>
+      <input class="news-assinar-input" type="email" id="newsAssinarEmail" name="email" placeholder="voce@email.com" autocomplete="email" aria-label="E-mail para assinatura da newsletter" required>
+      <button class="news-assinar-btn" type="submit">Assinar gratuitamente</button>
+    </form>
+    <p class="news-assinar-ok" id="newsAssinarOk" role="status" aria-live="polite"></p>
+  </section>
 
   <footer class="rodape">
     <div class="rodape-inner">Radar do Eixo • Edição de 17/12/2026 • 07h30 • Brasília
@@ -767,157 +694,6 @@
 </script>
 
 <script>
-  const PIX_CODE = "00020126580014br.gov.bcb.pix0136cf821f77-c9ba-4efa-8eb4-e563505519fd520400005303986540512.005802BR5924Matheus Fagundes de Cast6009Sao Paulo62230519daqr1583556340398466304FD6A";
-  let _focoAnterior = null;
-  let _pixTimer = null;
-
-  function _dialogo() { return document.getElementById('newsDialog'); }
-  function _focaveis() {
-    return Array.prototype.slice.call(_dialogo().querySelectorAll(
-      'a[href], button:not([disabled]), textarea, input, iframe, summary, [tabindex]:not([tabindex="-1"])'
-    )).filter(function (el) {
-      return el.getClientRects().length > 0 && !(el.tagName !== 'SUMMARY' && el.closest('details:not([open])'));
-    });
-  }
-  function mostrarPasso(n) {
-    document.getElementById('newsStep1').style.display = n === 1 ? '' : 'none';
-    document.getElementById('newsStep2').style.display = n === 2 ? '' : 'none';
-    document.getElementById('newsOverlay').setAttribute('aria-labelledby', n === 1 ? 'newsTitle' : 'newsTitle2');
-    _dialogo().scrollTop = 0;
-  }
-  function abrirNews() {
-    _focoAnterior = document.activeElement;
-    mostrarPasso(1);
-    document.getElementById('newsOverlay').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    document.body.classList.add('modal-aberta');
-    try {
-      document.querySelectorAll('.masthead, .tabs-bar, .wrap, .news-cta-bar, footer.rodape').forEach(function (el) { el.inert = true; });
-    } catch (e) {}
-    setTimeout(function () { _dialogo().focus(); }, 20);
-  }
-  function fecharNews() {
-    const ov = document.getElementById('newsOverlay');
-    if (!ov.classList.contains('open')) return;
-    ov.classList.remove('open');
-    document.body.style.overflow = '';
-    document.body.classList.remove('modal-aberta');
-    try {
-      document.querySelectorAll('.masthead, .tabs-bar, .wrap, .news-cta-bar, footer.rodape').forEach(function (el) { el.inert = false; });
-    } catch (e) {}
-    if (_focoAnterior && _focoAnterior.focus) { try { _focoAnterior.focus(); } catch (e) {} }
-  }
-  function _pixCopiado(ok) {
-    const b = document.getElementById('btnCopyPix');
-    const fb = document.getElementById('pixFeedback');
-    const step = document.getElementById('newsStep1');
-    clearTimeout(_pixTimer);
-    if (ok) {
-      b.textContent = 'Código copiado';
-      b.classList.add('copiado');
-      step.classList.add('copiou');
-      fb.textContent = 'Cole no app do seu banco. Depois toque em “Já paguei”.';
-    } else {
-      const det = document.querySelector('.news-pix-detalhe');
-      const ta = document.getElementById('pixCode');
-      if (det) det.open = true;
-      if (ta) { ta.focus(); ta.select(); }
-      fb.textContent = 'Não foi possível copiar automaticamente. O código está aberto acima: toque nele e copie.';
-    }
-    _pixTimer = setTimeout(function () {
-      b.textContent = 'Copiar código Pix';
-      b.classList.remove('copiado');
-      step.classList.remove('copiou');
-      fb.textContent = '';
-    }, 4500);
-  }
-  function copiarPix() {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(PIX_CODE).then(function () { _pixCopiado(true); }, function () { _pixCopiado(_copiarFallback()); });
-    } else {
-      _pixCopiado(_copiarFallback());
-    }
-  }
-  function _copiarFallback() {
-    const ta = document.createElement('textarea');
-    ta.value = PIX_CODE;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function irParaCadastro() {
-    mostrarPasso(2);
-    const f = document.getElementById('newsFrame');
-    if (f.getAttribute('src') === 'about:blank' && f.dataset.src) f.setAttribute('src', f.dataset.src);
-  }
-  function voltarPix() {
-    mostrarPasso(1);
-    const b = document.getElementById('btnCopyPix');
-    if (b && b.focus) b.focus();
-  }
-  document.addEventListener('keydown', function (e) {
-    const ov = document.getElementById('newsOverlay');
-    if (ov.classList.contains('open')) {
-      if (e.key === 'Escape') { fecharNews(); return; }
-      if (e.key === 'Tab') {
-        const f = _focaveis();
-        if (!f.length) { e.preventDefault(); return; }
-        const first = f[0], last = f[f.length - 1];
-        const dentro = _dialogo().contains(document.activeElement);
-        if (e.shiftKey && (document.activeElement === first || !dentro)) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && (document.activeElement === last || !dentro)) { e.preventDefault(); first.focus(); }
-      }
-      return;
-    }
-    if (e.key === 'Escape') {
-      const inp = document.getElementById('busca');
-      if (inp && inp.value) limparBusca();
-      else if (document.getElementById('tabsInner').classList.contains('buscando')) fecharBusca();
-    }
-  });
-
-  function _assinaturaAtiva() {
-    try {
-      if (localStorage.getItem('newsletter_assinada') !== 'true') return false;
-      const iso = localStorage.getItem('assinatura_data');
-      if (!iso) return false;
-      const t = new Date(iso).getTime();
-      if (isNaN(t)) return false;
-      const dias = (Date.now() - t) / 86400000;
-      return dias >= 0 && dias < 335;
-    } catch (e) { return false; }
-  }
-  function _barraNewsFechada() {
-    try { return localStorage.getItem('newsletter_bar_fechada') === 'true'; } catch (e) { return false; }
-  }
-  function _ocultarBarraNews() {
-    const bar = document.getElementById('newsCtaBar') || document.getElementById('newsCta');
-    if (bar) bar.style.display = 'none';
-    document.body.classList.add('sem-cta');
-  }
-  function _aplicarEstadoAssinatura() {
-    if (_assinaturaAtiva() || _barraNewsFechada()) _ocultarBarraNews();
-  }
-  function fecharBarraNews() {
-    try { localStorage.setItem('newsletter_bar_fechada', 'true'); } catch (e) {}
-    _ocultarBarraNews();
-  }
-  function concluirAssinatura() {
-    try {
-      localStorage.setItem('newsletter_assinada', 'true');
-      localStorage.setItem('assinatura_data', new Date().toISOString());
-    } catch (e) {}
-    fecharNews();
-    _ocultarBarraNews();
-  }
-  _aplicarEstadoAssinatura();
-
   /* Tema persistente (checkbox continua sendo a fonte da verdade no CSS) */
   (function () {
     const chk = document.getElementById('theme-check');
@@ -929,6 +705,31 @@
       if (meta) meta.setAttribute('content', chk.checked ? '#101317' : '#f6f3ec');
     });
   })();
+
+  /* Newsletter: valida e-mail e confirma (sem backend por enquanto) */
+  (function () {
+    const form = document.getElementById('newsAssinarForm');
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const inp = document.getElementById('newsAssinarEmail');
+      const ok = document.getElementById('newsAssinarOk');
+      if (!inp || !ok) return;
+      const v = (inp.value || '').trim();
+      const valido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if (!valido) {
+        ok.textContent = 'Informe um e-mail válido para receber o briefing.';
+        inp.setAttribute('aria-invalid', 'true');
+        inp.focus();
+        return;
+      }
+      inp.removeAttribute('aria-invalid');
+      ok.textContent = 'Inscrição recebida. Em breve você começará a receber o briefing.';
+      form.reset();
+    });
+  })();
 </script>
 </body>
 </html>
+
+
